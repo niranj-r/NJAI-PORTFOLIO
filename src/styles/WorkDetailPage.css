@@ -4,7 +4,7 @@
   min-height: 100vh;
   padding-bottom: 4rem;
   overflow-x: hidden;
-  font-family: -apple-system, 'Segoe UI', 'Helvetica Neue', 'Arimo', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
 }
 
 .work-detail-page *,
