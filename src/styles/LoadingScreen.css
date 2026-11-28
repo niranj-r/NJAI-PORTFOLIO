@@ -30,7 +30,7 @@
 
 .loading-marquee-text {
   font-size: clamp(8rem, 15vw, 12rem);
-  font-family: 'Times New Roman', 'EB Garamond', Times, serif;
+  font-family: 'Times New Roman', 'Tinos', Times, serif;
   font-style: italic;
   font-weight: 400;
   color: var(--brand-primary);

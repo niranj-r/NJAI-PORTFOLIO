@@ -3,7 +3,7 @@
 .sm-page {
   background-color: #FCFBF7;
   color: #2D2A26;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
@@ -34,13 +34,13 @@
 
 /* Typography Overrides */
 .sm-heading {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   line-height: 0.95;
   letter-spacing: 0.01em;
 }
 
 .sm-serif {
-  font-family: 'Times New Roman', 'EB Garamond', Times, serif;
+  font-family: 'Times New Roman', 'Tinos', Times, serif;
 }
 
 .sm-script {
@@ -79,12 +79,12 @@
 }
 
 .sm-title-light {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   font-weight: 300;
 }
 
 .sm-title-italic {
-  font-family: 'Times New Roman', 'EB Garamond', Times, serif;
+  font-family: 'Times New Roman', 'Tinos', Times, serif;
   font-style: italic;
   font-weight: 400;
   /* offset slightly like the image */
@@ -97,7 +97,7 @@
   max-width: 500px;
   margin-bottom: 4rem;
   font-weight: 400;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
 }
 
 .sm-hero-scroll {
@@ -230,7 +230,7 @@
 .sm-person-number {
   font-size: 1.5rem;
   color: #D67A55;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   margin-bottom: 15px;
 }
 
@@ -267,7 +267,7 @@
   top: -30px;
   left: -20px;
   font-size: 10rem;
-  font-family: 'Times New Roman', 'EB Garamond', Times, serif;
+  font-family: 'Times New Roman', 'Tinos', Times, serif;
   color: #E65526;
   opacity: 0.08;
   line-height: 1;
@@ -333,7 +333,7 @@
 .sm-intermission::before,
 .sm-intermission::after {
   content: '“';
-  font-family: 'Times New Roman', 'EB Garamond', Times, serif;
+  font-family: 'Times New Roman', 'Tinos', Times, serif;
 }
 
 .sm-intermission::after {
@@ -360,7 +360,7 @@
   font-size: 3rem;
   font-weight: 300;
   color: var(--brand-primary);
-  font-family: 'Times New Roman', 'EB Garamond', Times, serif;
+  font-family: 'Times New Roman', 'Tinos', Times, serif;
   font-style: italic;
   letter-spacing: 0;
   margin: 0;
@@ -507,7 +507,7 @@
 }
 
 .sm-final-quote .sm-orange {
-  font-family: 'Times New Roman', 'EB Garamond', Times, serif;
+  font-family: 'Times New Roman', 'Tinos', Times, serif;
   font-style: italic;
   font-weight: 400;
 }

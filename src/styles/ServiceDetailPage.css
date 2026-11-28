@@ -1,7 +1,7 @@
 .service-detail-page {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   padding-bottom: 4rem;
 }
 
@@ -50,7 +50,7 @@
 }
 
 .sd-hero-title em {
-  font-family: 'Times New Roman', 'EB Garamond', Times, serif;
+  font-family: 'Times New Roman', 'Tinos', Times, serif;
   font-style: italic;
   font-weight: 300;
 }
@@ -150,7 +150,7 @@
   color: var(--brand-primary);
   font-weight: 300;
   margin: 0;
-  font-family: 'Times New Roman', 'EB Garamond', Times, serif;
+  font-family: 'Times New Roman', 'Tinos', Times, serif;
 }
 
 /* Detail Sections */

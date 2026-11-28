@@ -3,7 +3,7 @@
   color: var(--text-primary);
   min-height: 100vh;
   padding-bottom: 6rem;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
 }
 
 .bd-header-controls {
@@ -329,7 +329,7 @@
 }
 
 .bd-related-title em {
-  font-family: 'Times New Roman', 'EB Garamond', Times, serif;
+  font-family: 'Times New Roman', 'Tinos', Times, serif;
   font-style: italic;
 }
 
