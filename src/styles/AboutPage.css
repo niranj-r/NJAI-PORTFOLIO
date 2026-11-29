@@ -280,7 +280,16 @@
 
   .about-subtext {
     margin-top: 1rem;
-    font-size: 1.1rem;
+    font-size: clamp(0.95rem, 3.6vw, 1.1rem);
+    line-height: 1.65;
+    max-width: 32ch;
+    margin-left: auto;
+    margin-right: auto;
+    text-wrap: balance;
+  }
+
+  .about-subtext-break {
+    display: none;
   }
 
   .about-bio {

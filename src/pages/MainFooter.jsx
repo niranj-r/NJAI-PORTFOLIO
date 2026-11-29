@@ -90,8 +90,8 @@ const MainFooter = ({ theme, toggleTheme, customColor, handleColorChange, onOpen
           © 2026 Made by Niranj R. All rights reserved.
         </div>
 
-        <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
-          <div className="theme-toggle" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div className="footer-bottom-actions">
+          <div className="theme-toggle footer-action-item">
             <span className="to-top-text">CHOOSE COLOR</span>
             <div className="to-top-circle" style={{ position: 'relative' }}>
               <div style={{ width: 14, height: 14, borderRadius: '50%', backgroundColor: theme === 'dark' ? '#FF4D00' : customColor }}></div>
@@ -113,14 +113,14 @@ const MainFooter = ({ theme, toggleTheme, customColor, handleColorChange, onOpen
             </div>
           </div>
 
-          <div className="theme-toggle" onClick={toggleTheme} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div className="theme-toggle footer-action-item" onClick={toggleTheme} style={{ cursor: 'pointer' }}>
             <span className="to-top-text">{theme === 'light' ? 'DARK MODE' : 'LIGHT MODE'}</span>
             <div className="to-top-circle">
               {theme === 'light' ? <FiMoon /> : <FiSun />}
             </div>
           </div>
 
-          <div className="to-top" onClick={scrollToTop}>
+          <div className="to-top footer-action-item" onClick={scrollToTop}>
             <span className="to-top-text">TO TOP</span>
             <div className="to-top-circle">
               <FiArrowUp />

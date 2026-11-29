@@ -23,7 +23,7 @@ export default function AboutPage({ theme }) {
   }, []);
 
   return (
-    <motion.div 
+    <motion.div
       className="about-container"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -45,7 +45,8 @@ export default function AboutPage({ theme }) {
           />
 
           <p className="about-subtext">
-            Merging Art and Technology to Craft the Next<br />
+            Merging Art and Technology to Craft the Next{' '}
+            <br className="about-subtext-break" />
             Generation of Web Experiences.
           </p>
           <button
@@ -66,15 +67,15 @@ export default function AboutPage({ theme }) {
       {/* ===== ABOUT BIO SECTION ===== */}
       <section id="about-bio" className="about-bio">
         <div className="about-card">
-          <motion.h3 
+          <motion.h3
             className="about-card-title"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.5 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >NIRANJ R</motion.h3>
-          
-          <motion.h2 
+
+          <motion.h2
             className="about-card-heading"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -84,7 +85,7 @@ export default function AboutPage({ theme }) {
             Your Partner in Bringing Your Web Design Vision to Life
           </motion.h2>
 
-          <motion.p 
+          <motion.p
             className="about-card-text"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -97,7 +98,7 @@ export default function AboutPage({ theme }) {
             purpose.
           </motion.p>
 
-          <motion.p 
+          <motion.p
             className="about-card-text"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -109,7 +110,7 @@ export default function AboutPage({ theme }) {
             consistency, and that subtle spark that makes a design memorable.
           </motion.p>
 
-          <motion.p 
+          <motion.p
             className="about-card-text"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -120,10 +121,10 @@ export default function AboutPage({ theme }) {
             and technologies to push creative boundaries and craft experiences that truly stand out.
           </motion.p>
 
-          <motion.img 
-            src={aboutImg} 
-            alt="Niranj Portrait" 
-            className="about-card-img" 
+          <motion.img
+            src={aboutImg}
+            alt="Niranj Portrait"
+            className="about-card-img"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: false, amount: 0.3 }}
@@ -133,7 +134,7 @@ export default function AboutPage({ theme }) {
       </section>
 
       <div className="about-social-section">
-        <motion.div 
+        <motion.div
           className="about-socials"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

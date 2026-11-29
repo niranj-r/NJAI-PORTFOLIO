@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { FiArrowRight, FiArrowLeft } from 'react-icons/fi';
+import { FiArrowRight, FiArrowLeft, FiArrowDown } from 'react-icons/fi';
 import '../styles/SpecialMentions.css';
 import sradhyaImg from '../assets/specialmentions/sradhyarenish.webp'
 import agniveshImg from '../assets/specialmentions/agnivesh.webp'
@@ -42,6 +42,13 @@ const SpecialMentions = ({ onNavClick }) => {
     }
   };
 
+  const scrollToSections = () => {
+    const el = document.getElementById('sm-people');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   useEffect(() => {
     const intervalId = setInterval(scrollMemoriesRight, 3000);
     return () => clearInterval(intervalId);
@@ -76,11 +83,17 @@ const SpecialMentions = ({ onNavClick }) => {
             The people whose presence, guidance, and belief<br />quietly shaped who I am today.
           </p>
           <div className="sm-hero-scroll">
-            <div className="sm-scroll-icon">
-              <i className="fa-solid fa-arrow-down"></i>
-            </div>
-            <span className="sm-scroll-text">THE PEOPLE WHO INSPIRED IT.</span>
+            <button
+              type="button"
+              className="sd-hero-scroll"
+              onClick={scrollToSections}
+            >
+              <span className="scroll-icon-circle"><FiArrowDown /></span>
+              <span className="sm-scroll-text">THE PEOPLE WHO INSPIRED IT.</span>
+            </button>
           </div>
+
+
         </motion.section>
 
         {/* Intro Quote */}
@@ -108,7 +121,7 @@ const SpecialMentions = ({ onNavClick }) => {
         </motion.section>
 
         {/* Featured People */}
-        <section className="sm-people-section">
+        <section id="sm-people" className="sm-people-section">
 
           {/* Person 1 */}
           <motion.div
