@@ -72,62 +72,6 @@ export const ROLES_TIMELINE_DATA = {
   professional: [
     {
       id: '01',
-      title: 'UI/UX Design Intern',
-      organization: 'MuLearn Foundation',
-      duration: 'Oct 2025 — Dec 2025',
-      description:
-        'Contributed to designing intuitive, user-centered digital experiences through research, interface design, prototyping, and usability improvements.',
-      highlights: [
-        'Designed user interfaces, wireframes, and interactive prototypes for digital products',
-        'Conducted user research and usability testing to improve accessibility and user experience',
-        'Collaborated with cross-functional teams to maintain consistent design systems and visual guidelines',
-        'Delivered responsive interface solutions using Figma',
-      ],
-    },
-    {
-      id: '02',
-      title: 'Software Engineering Intern',
-      organization: 'Triassic Solutions Pvt. Ltd.',
-      duration: 'Jun 2025',
-      description:
-        'Contributed to the development of MaxProfit, a financial analytics and profitability management platform, working across frontend development, backend logic, and reporting modules.',
-      highlights: [
-        'Implemented revenue tracking, cost management, and financial forecasting modules',
-        'Worked with JavaScript, Python, and CSS across application development',
-        'Assisted in implementing role-based access control (RBAC) and deployment workflows',
-      ],
-    },
-    {
-      id: '03',
-      title: 'Research Intern',
-      organization: 'Indian Institute of Space Science and Technology (IIST)',
-      duration: 'Dec 2024 — Jan 2025',
-      description:
-        'Explored emerging cryptographic technologies through research on lattice-based cryptography and post-quantum cryptographic systems.',
-      highlights: [
-        'Conducted research under Prof. B. S. Manoj',
-        'Reviewed IEEE and ACM research publications on modern cryptographic schemes',
-        'Authored a comprehensive survey report on post-quantum security technologies',
-      ],
-    },
-    {
-      id: '04',
-      title: 'Graphic Design Intern',
-      organization: 'MuLearn Foundation',
-      duration: 'Feb 2024 — Aug 2024',
-      description:
-        'Contributed to the creative direction and visual communication of community initiatives through branding, graphic design, and digital campaign assets.',
-      highlights: [
-        'Designed branding assets, social media creatives, posters, and marketing materials',
-        'Led creative direction for Launchpad’24, designing event branding and digital assets',
-        'Collaborated with multiple teams to deliver visual experiences across digital and print platforms',
-      ],
-    },
-  ],
-
-  career: [
-    {
-      id: '01',
       title: 'Vice Chairperson',
       organization: 'CSI Student Branch MBCET',
       duration: '2025 — Present',
@@ -202,6 +146,62 @@ export const ROLES_TIMELINE_DATA = {
         'Supported branding and creative direction for Launchpad’24',
         'Designed digital and print communication materials',
         'Collaborated with teams to deliver engaging event experiences',
+      ],
+    },
+  ],
+
+  career: [
+    {
+      id: '01',
+      title: 'UI/UX Design Intern',
+      organization: 'MuLearn Foundation',
+      duration: 'Oct 2025 — Dec 2025',
+      description:
+        'Contributed to designing intuitive, user-centered digital experiences through research, interface design, prototyping, and usability improvements.',
+      highlights: [
+        'Designed user interfaces, wireframes, and interactive prototypes for digital products',
+        'Conducted user research and usability testing to improve accessibility and user experience',
+        'Collaborated with cross-functional teams to maintain consistent design systems and visual guidelines',
+        'Delivered responsive interface solutions using Figma',
+      ],
+    },
+    {
+      id: '02',
+      title: 'Software Engineering Intern',
+      organization: 'Triassic Solutions Pvt. Ltd.',
+      duration: 'Jun 2025',
+      description:
+        'Contributed to the development of MaxProfit, a financial analytics and profitability management platform, working across frontend development, backend logic, and reporting modules.',
+      highlights: [
+        'Implemented revenue tracking, cost management, and financial forecasting modules',
+        'Worked with JavaScript, Python, and CSS across application development',
+        'Assisted in implementing role-based access control (RBAC) and deployment workflows',
+      ],
+    },
+    {
+      id: '03',
+      title: 'Research Intern',
+      organization: 'Indian Institute of Space Science and Technology (IIST)',
+      duration: 'Dec 2024 — Jan 2025',
+      description:
+        'Explored emerging cryptographic technologies through research on lattice-based cryptography and post-quantum cryptographic systems.',
+      highlights: [
+        'Conducted research under Prof. B. S. Manoj',
+        'Reviewed IEEE and ACM research publications on modern cryptographic schemes',
+        'Authored a comprehensive survey report on post-quantum security technologies',
+      ],
+    },
+    {
+      id: '04',
+      title: 'Graphic Design Intern',
+      organization: 'MuLearn Foundation',
+      duration: 'Feb 2024 — Aug 2024',
+      description:
+        'Contributed to the creative direction and visual communication of community initiatives through branding, graphic design, and digital campaign assets.',
+      highlights: [
+        'Designed branding assets, social media creatives, posters, and marketing materials',
+        'Led creative direction for Launchpad’24, designing event branding and digital assets',
+        'Collaborated with multiple teams to deliver visual experiences across digital and print platforms',
       ],
     },
   ],
