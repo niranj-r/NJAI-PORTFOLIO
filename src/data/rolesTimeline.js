@@ -26,123 +26,183 @@ export const ROLE_CATEGORIES = [
   },
 ];
 
+
 export const ROLES_TIMELINE_DATA = {
   education: [
     {
       id: '01',
       title: 'Bachelor of Technology in Computer Science & Engineering',
-      organization: 'APJ Abdul Kalam Technological University',
-      duration: '2022 — Present',
+      organization: 'Mar Baselios College of Engineering and Technology (Autonomous), Thiruvananthapuram',
+      duration: 'Sep 2023 — May 2027',
       description:
-        'Undergraduate engineering focus across software architecture, human-computer interaction, artificial intelligence, and modern web systems.',
+        'Pursuing undergraduate studies in Computer Science and Engineering, with a strong focus on software development, artificial intelligence, UI/UX design, and emerging technologies.',
       highlights: [
-        'Focused coursework in Data Structures, Operating Systems, DBMS, and Machine Learning',
-        'Built full-stack React, Django, and AI/LLM capstone prototypes for real-world workflows',
-        'Combined UI/UX systems thinking with frontend engineering across academic exhibitions',
+        'Maintaining a CGPA of 9.31',
+        'Developing projects across full-stack engineering, AI-powered applications, and interactive 3D visualization',
+        'Exploring the intersection of product design, frontend engineering, and intelligent systems',
       ],
     },
     {
       id: '02',
-      title: 'Higher Secondary Education (Computer Science)',
-      organization: 'Senior Secondary Institution, Kerala',
-      duration: '2020 — 2022',
+      title: 'Higher Secondary Education',
+      organization: 'The School of the Good Shepherd, Thiruvananthapuram, Kerala',
+      duration: 'Apr 2021 — Mar 2023',
       description:
-        'Completed pre-university studies with emphasis on computer science, mathematics, and analytical problem-solving.',
+        'Completed higher secondary education with a foundation in analytical thinking, mathematics, and computer science.',
       highlights: [
-        'Studied C++, SQL, Boolean logic, and foundational web authoring',
-        'Designed early interactive web layouts and digital graphics alongside coursework',
+        'Achieved 89.2% in Higher Secondary examinations',
+        'Developed foundational knowledge in programming and computational thinking',
       ],
     },
     {
       id: '03',
-      title: 'Secondary School Certificate',
-      organization: 'High School Institution, Kerala',
-      duration: '2019 — 2020',
+      title: 'Secondary School Education (SSLC)',
+      organization: 'The School of the Good Shepherd, Thiruvananthapuram, Kerala',
+      duration: '2020 — 2021',
       description:
-        'Built strong academic fundamentals in mathematics, sciences, and visual communication.',
+        'Completed secondary education, building a strong academic foundation and developing an early interest in technology and creative problem-solving.',
       highlights: [
-        'Active participant in school IT club projects and visual design competitions',
-        'Developed initial interest in typography, layout systems, and software tools',
+        'Established a foundation in mathematics, science, and analytical reasoning',
+        'Developed an early interest in computers, technology, and digital creativity',
       ],
     },
   ],
+
   professional: [
     {
       id: '01',
-      title: 'UI/UX Designer & Frontend Developer',
-      organization: 'Independent / Freelance Practice',
-      duration: '2023 — Present',
+      title: 'UI/UX Design Intern',
+      organization: 'MuLearn Foundation',
+      duration: 'Oct 2025 — Dec 2025',
       description:
-        'Partnering with founders, creators, and teams to design visual identities and ship responsive, high-performance web applications.',
+        'Contributed to designing intuitive, user-centered digital experiences through research, interface design, prototyping, and usability improvements.',
       highlights: [
-        'Delivered 30+ design and development engagements spanning brand systems and web platforms',
-        'Engineered interactive React, Three.js, Framer Motion, and Sanity CMS storefronts and portfolios',
-        'Translated wireframes and prototypes into accessible, responsive production codebases',
+        'Designed user interfaces, wireframes, and interactive prototypes for digital products',
+        'Conducted user research and usability testing to improve accessibility and user experience',
+        'Collaborated with cross-functional teams to maintain consistent design systems and visual guidelines',
+        'Delivered responsive interface solutions using Figma',
       ],
     },
     {
       id: '02',
-      title: 'AI & Full-Stack Software Developer Intern',
-      organization: 'Product & Engineering Collaborations',
-      duration: '2024 — 2025',
+      title: 'Software Engineering Intern',
+      organization: 'Triassic Solutions Pvt. Ltd.',
+      duration: 'Jun 2025',
       description:
-        'Contributed to intelligent web applications integrating large language models, retrieval workflows, and structured backend APIs.',
+        'Contributed to the development of MaxProfit, a financial analytics and profitability management platform, working across frontend development, backend logic, and reporting modules.',
       highlights: [
-        'Implemented context-aware RAG chatbot endpoints and prompt evaluation pipelines',
-        'Built clean REST services with Node.js, Express, and Django paired with React interfaces',
-        'Improved client-side loading speed via route code-splitting and asset optimization',
+        'Implemented revenue tracking, cost management, and financial forecasting modules',
+        'Worked with JavaScript, Python, and CSS across application development',
+        'Assisted in implementing role-based access control (RBAC) and deployment workflows',
       ],
     },
     {
       id: '03',
-      title: 'Brand Identity & Visual Designer',
-      organization: 'Creative Studio & Startup Projects',
-      duration: '2022 — 2023',
+      title: 'Research Intern',
+      organization: 'Indian Institute of Space Science and Technology (IIST)',
+      duration: 'Dec 2024 — Jan 2025',
       description:
-        'Crafted cohesive brand marks, typography guidelines, and digital marketing visuals tailored for emerging products.',
+        'Explored emerging cryptographic technologies through research on lattice-based cryptography and post-quantum cryptographic systems.',
       highlights: [
-        'Created logo systems, color tokens, and reusable component libraries for early-stage brands',
-        'Collaborated closely with developers to maintain pixel consistency from Figma to browser',
+        'Conducted research under Prof. B. S. Manoj',
+        'Reviewed IEEE and ACM research publications on modern cryptographic schemes',
+        'Authored a comprehensive survey report on post-quantum security technologies',
+      ],
+    },
+    {
+      id: '04',
+      title: 'Graphic Design Intern',
+      organization: 'MuLearn Foundation',
+      duration: 'Feb 2024 — Aug 2024',
+      description:
+        'Contributed to the creative direction and visual communication of community initiatives through branding, graphic design, and digital campaign assets.',
+      highlights: [
+        'Designed branding assets, social media creatives, posters, and marketing materials',
+        'Led creative direction for Launchpad’24, designing event branding and digital assets',
+        'Collaborated with multiple teams to deliver visual experiences across digital and print platforms',
       ],
     },
   ],
+
   career: [
     {
       id: '01',
-      title: 'Design & Frontend Lead',
-      organization: 'Campus Tech & Creative Collective',
-      duration: '2024 — Present',
+      title: 'Vice Chairperson',
+      organization: 'CSI Student Branch MBCET',
+      duration: '2025 — Present',
       description:
-        'Guiding student designers and developers on interface architecture, design systems, and collaborative shipping workflows.',
+        'Contributing to the strategic leadership and continued growth of the student branch through technical initiatives, community engagement, and organizational development.',
       highlights: [
-        'Led hands-on workshops covering React architecture, CSS layout systems, and UI critique',
-        'Reviewed peer portfolios and product prototypes for accessibility and visual hierarchy',
-        'Coordinated cross-functional teams across campus product builds and showcases',
+        'Coordinate workshops, hackathons, seminars, and industry interactions',
+        'Mentor volunteers and facilitate collaboration between faculty, industry experts, and student members',
+        'Previously served as Chairperson (2024–2025) and Secretary (2023–2024)',
       ],
     },
     {
       id: '02',
-      title: 'Hackathon Builder & Open-Source Contributor',
-      organization: 'Developer Communities & Hackathons',
-      duration: '2023 — Present',
+      title: 'Creative & Technical Head',
+      organization: 'IET On Campus MBCET',
+      duration: '2025 — Present',
       description:
-        'Built rapid prototypes combining generative AI, interactive 3D web graphics, and clean frontend tooling under sprint deadlines.',
+        'Leading creative and technical initiatives, shaping the visual communication, digital presence, and technical resources of the campus chapter.',
       highlights: [
-        'Shipped end-to-end AI-assisted web applications and interactive 3D experiences in 24–48h sprints',
-        'Shared reusable frontend patterns, accessible UI components, and documentation with peers',
+        'Lead branding, UI design, and promotional campaigns for chapter activities',
+        'Support the planning and execution of workshops, seminars, and flagship events',
+        'Mentor student volunteers and drive creative and technical initiatives',
       ],
     },
     {
       id: '03',
-      title: 'Creative Media & Technical Volunteer',
-      organization: 'University Symposia & Workshops',
-      duration: '2022 — 2024',
+      title: 'Secretary',
+      organization: 'IEEE Computer Society Student Branch Chapter MBCET',
+      duration: '2025 — 2026',
       description:
-        'Supported annual technical festivals, speaker sessions, and design showcases through visual direction and web coordination.',
+        'Managed chapter operations and supported technical community development through workshops, seminars, hackathons, and outreach initiatives.',
       highlights: [
-        'Designed event branding collateral, schedules, and registration micro-sites',
-        'Assisted participant onboarding and live stage technical operations for 200+ attendees',
+        'Coordinated technical programs and professional development activities',
+        'Managed documentation, communications, and operational activities',
+        'Collaborated with faculty, IEEE volunteers, and industry professionals',
+      ],
+    },
+    {
+      id: '04',
+      title: 'Design Specialist',
+      organization: 'Association for Computer Engineers (ACE), MBCET',
+      duration: '2025 — Present',
+      description:
+        'Contributing to the visual identity and design initiatives of the computer engineering association through digital communication and product design.',
+      highlights: [
+        'Design event branding, social media creatives, presentations, and promotional assets',
+        'Prepare UI designs, UX reports, wireframes, and design documentation',
+        'Maintain consistent visual identity across departmental initiatives',
+      ],
+    },
+    {
+      id: '05',
+      title: 'Skill Development Co-Lead',
+      organization: 'Catalyst — Mar Baselios IEDC',
+      duration: '2024 — 2025',
+      description:
+        'Supported skill development and innovation initiatives by coordinating structured learning experiences and connecting students with emerging technologies.',
+      highlights: [
+        'Organized workshops, bootcamps, and hands-on training sessions',
+        'Coordinated with mentors, industry experts, and volunteers',
+        'Promoted innovation, entrepreneurship, and continuous learning',
+      ],
+    },
+    {
+      id: '06',
+      title: 'Creative & Technical Volunteer',
+      organization: 'MuLearn Foundation',
+      duration: '2024',
+      description:
+        'Contributed to community-driven creative initiatives and large-scale skill development events through visual design and collaborative execution.',
+      highlights: [
+        'Supported branding and creative direction for Launchpad’24',
+        'Designed digital and print communication materials',
+        'Collaborated with teams to deliver engaging event experiences',
       ],
     },
   ],
 };
+
