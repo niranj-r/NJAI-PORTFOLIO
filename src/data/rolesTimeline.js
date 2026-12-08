@@ -56,12 +56,13 @@ export const ROLES_TIMELINE_DATA = {
     },
     {
       id: '03',
-      title: 'Secondary School Education (SSLC)',
+      title: 'Secondary School Education',
       organization: 'The School of the Good Shepherd, Thiruvananthapuram, Kerala',
       duration: '2020 — 2021',
       description:
         'Completed secondary education, building a strong academic foundation and developing an early interest in technology and creative problem-solving.',
       highlights: [
+        'Achieved 91.2% in Secondary School examinations',
         'Established a foundation in mathematics, science, and analytical reasoning',
         'Developed an early interest in computers, technology, and digital creativity',
       ],
