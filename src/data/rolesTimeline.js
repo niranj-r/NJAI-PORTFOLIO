@@ -48,10 +48,10 @@ export const ROLES_TIMELINE_DATA = {
       organization: 'The School of the Good Shepherd, Thiruvananthapuram, Kerala',
       duration: 'Apr 2021 — Mar 2023',
       description:
-        'Completed higher secondary education with a foundation in analytical thinking, mathematics, and computer science.',
+        'Completed higher secondary education with a foundation in analytical thinking, mathematics, and biology.',
       highlights: [
         'Achieved 89.2% in Higher Secondary examinations',
-        'Developed foundational knowledge in programming and computational thinking',
+        'Developed foundational knowledge in biological sciences and scientific reasoning.',
       ],
     },
     {
