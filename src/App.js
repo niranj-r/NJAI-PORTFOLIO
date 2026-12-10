@@ -271,7 +271,6 @@ function App() {
             <Suspense fallback={routeFallback}>
               <ContactPage onBack={() => navigateTo('home')} theme={theme} />
             </Suspense>
-            <CTASection onNavClick={(view) => navigateTo(view)} />
             <MainFooter {...footerProps} />
             {renderModals()}
           </div>
