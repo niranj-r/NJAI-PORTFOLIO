@@ -2,7 +2,9 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import "../styles/AboutPage.css";
 import heroImgDark from "../assets/frame10.webp";
+import heroImgDarkHover from "../assets/frame10hover.webp";
 import heroImgLight from "../assets/frame10-light.webp";
+import heroImgLightHover from "../assets/frame10-lighthover.webp";
 import aboutImg from "../assets/frame30.webp";
 import nameImg from "../assets/name.webp";
 import { FaInstagram, FaLinkedinIn, FaGithub, FaWhatsapp } from 'react-icons/fa';
@@ -11,6 +13,7 @@ import { FiMail, FiArrowDown } from 'react-icons/fi';
 
 export default function AboutPage({ theme }) {
   const heroImg = theme === 'light' ? heroImgLight : heroImgDark;
+  const heroImgHover = theme === 'light' ? heroImgLightHover : heroImgDarkHover;
   const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
 
   useEffect(() => {
@@ -33,7 +36,15 @@ export default function AboutPage({ theme }) {
       <section className="about-hero">
         {!isMobile && (
           <div className="about-left">
-            <img src={heroImg} alt="Niranj" className="about-hero-img" />
+            <div className="about-hero-img-wrap">
+              <img src={heroImg} alt="Niranj" className="about-hero-img" />
+              <img
+                src={heroImgHover}
+                alt=""
+                aria-hidden="true"
+                className="about-hero-img about-hero-img-hover"
+              />
+            </div>
           </div>
         )}
 

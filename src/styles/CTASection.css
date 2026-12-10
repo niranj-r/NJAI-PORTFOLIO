@@ -1,4 +1,4 @@
-.cta-container  {
+.cta-container {
   background-color: var(--bg-primary);
   display: flex;
   flex-direction: column;
@@ -11,7 +11,7 @@
 }
 
 /* Marquee Top */
-.cta-marquee-wrapper  {
+.cta-marquee-wrapper {
   width: 100%;
   border-top: 1px solid var(--bg-accent3);
   border-bottom: 1px solid var(--bg-accent3);
@@ -22,7 +22,7 @@
   margin-bottom: 6rem;
 }
 
-.cta-marquee  {
+.cta-marquee {
   display: flex;
   width: max-content;
   animation: marquee-scroll 20s linear infinite;
@@ -31,22 +31,22 @@
   letter-spacing: 0.1em;
 }
 
-.cta-marquee span  {
+.cta-marquee span {
   white-space: pre;
 }
 
 @keyframes marquee-scroll {
-  0%  {
+  0% {
     transform: translateX(0);
   }
 
-  100%  {
+  100% {
     transform: translateX(-50%);
   }
 }
 
 /* Content Area */
-.cta-content  {
+.cta-content {
   text-align: center;
   max-width: 800px;
   display: flex;
@@ -55,7 +55,7 @@
   padding: 0 2rem;
 }
 
-.cta-small-heading  {
+.cta-small-heading {
   font-size: 0.75rem;
   color: var(--text-secondary);
   letter-spacing: 0.15em;
@@ -65,7 +65,7 @@
 .cta-large-heading {
   font-size: 5.5rem;
   color: var(--brand-primary);
-  font-weight: 300;
+  font-weight: 200;
   margin: 0 0 1.5rem 0;
   line-height: 1.1;
 }
@@ -76,7 +76,7 @@
   font-weight: 300;
 }
 
-.cta-subtitle  {
+.cta-subtitle {
   font-size: 1.1rem;
   color: var(--text-secondary);
   line-height: 1.6;
@@ -84,7 +84,7 @@
   margin-bottom: 3.5rem;
 }
 
-.cta-button  {
+.cta-button {
   background-color: var(--brand-primary);
   color: var(--bg-primary);
   border: none;
@@ -99,12 +99,12 @@
   transition: all 0.3s ease;
 }
 
-.cta-button:hover  {
+.cta-button:hover {
   background-color: var(--brand-primary);
   transform: translateY(-3px);
 }
 
-.cta-btn-icon  {
+.cta-btn-icon {
   font-size: 1.1rem;
 }
 
@@ -114,5 +114,3 @@
     font-size: 3.5rem;
   }
 }
-
-

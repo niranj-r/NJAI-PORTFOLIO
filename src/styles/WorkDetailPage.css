@@ -85,7 +85,7 @@
 .wd-hero-title {
   font-size: clamp(2.35rem, 6.5vw, 5.75rem);
   color: var(--brand-primary);
-  font-weight: 300;
+  font-weight: 200;
   line-height: 1.08;
   margin: 0 0 1rem 0;
   max-width: 100%;
@@ -860,22 +860,24 @@
   align-items: start;
 }
 
-.wd-image-text-grid--reverse > :first-child {
+.wd-image-text-grid--reverse> :first-child {
   order: 2;
 }
 
 @media (max-width: 900px) {
+
   .wd-gallery-grid--3,
   .wd-image-text-grid {
     grid-template-columns: 1fr;
   }
 
-  .wd-image-text-grid--reverse > :first-child {
+  .wd-image-text-grid--reverse> :first-child {
     order: 0;
   }
 }
 
 @media (max-width: 640px) {
+
   .wd-gallery-grid,
   .wd-metrics-container,
   .wd-inline-meta,
