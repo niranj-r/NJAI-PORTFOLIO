@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Design Tokens & CSS Custom Properties
+   Extracted from existing portfolio stylesheets to preserve exact visuals.
+   ========================================================================== */
+
+:root {
+  /* Brand & Accent Colors */
+  --color-accent: #ff4d00;
+  --color-accent-warm: #d67a55;
+  --color-accent-coral: #d95548;
+  --color-accent-orange: #e65526;
+  --color-accent-mint: #64ffda;
+
+  /* Neutral & Surface Colors */
+  --color-white: #ffffff;
+  --color-surface-warm: #fffcfa;
+  --color-surface-dark: #0e0e0e;
+  --color-surface-elevated: #171717;
+  --color-navy-deep: #0a192f;
+  --color-navy-border: #233554;
+  --color-sand: #c4b9a5;
+  --color-slate-light: #ccd6f6;
+  --color-gray-400: #555555;
+  --color-gray-500: #444444;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  --font-serif: 'Times New Roman', 'Tinos', Times, serif;
+  --font-display: 'Satoshi Variable', 'Satoshi', sans-serif;
+  --font-mono: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-smooth: 450ms ease;
+}

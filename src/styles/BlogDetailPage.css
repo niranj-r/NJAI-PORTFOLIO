@@ -110,7 +110,7 @@
 }
 
 .bd-scroll-btn:hover .bd-scroll-circle {
-  background-color: #ff4d00;
+  background-color: var(--color-accent);
   color: #ffffff;
 }
 

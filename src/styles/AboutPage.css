@@ -127,7 +127,7 @@
 }
 
 .about-scroll-btn:hover .about-scroll-circle {
-  background-color: #ff4d00;
+  background-color: var(--color-accent);
   color: white;
 }
 

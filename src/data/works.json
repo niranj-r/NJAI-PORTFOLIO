@@ -20,7 +20,7 @@
       { "_key": "tm2", "name": "Sravya Renish", "role": "Backend & Cloud Advisor" }
     ],
     "coverImage": {
-      "image": "fol_store_scene.png",
+      "image": "fol_store_scene.webp",
       "alt": "PulseCloud Analytics Dashboard",
       "caption": "Live telemetry and service health dashboard"
     },
@@ -62,7 +62,7 @@
       "systemArchitecture": {
         "description": "Edge agents push telemetry payloads to an Express ingestion service, which buffers events into Redis streams before persisting aggregated rollups to PostgreSQL and pushing deltas over WebSockets.",
         "diagram": {
-          "image": "fol_bg.png",
+          "image": "fol_bg.webp",
           "alt": "PulseCloud System Architecture",
           "caption": "High-level ingestion and WebSocket streaming architecture"
         }
@@ -78,7 +78,7 @@
           "_key": "f1",
           "title": "Live Trace Inspector",
           "description": "Filter streaming requests by status code, latency percentile, and service tag in real time.",
-          "image": { "image": "fol_pixel_art.png", "alt": "Live Trace Inspector", "caption": "Real-time request waterfall view" }
+          "image": { "image": "fol_pixel_art.webp", "alt": "Live Trace Inspector", "caption": "Real-time request waterfall view" }
         },
         {
           "_key": "f2",
@@ -102,7 +102,7 @@
         { "_key": "d2", "title": "API & SDK Documentation", "description": "Integration guide for Node and Python services" }
       ],
       "finalScreenshots": [
-        { "_key": "s1", "image": "fol_store_scene.png", "alt": "Dashboard Overview", "caption": "Main telemetry overview" },
+        { "_key": "s1", "image": "fol_store_scene.webp", "alt": "Dashboard Overview", "caption": "Main telemetry overview" },
         { "_key": "s2", "image": "frame10.webp", "alt": "Alert Rules View", "caption": "Threshold & alert configuration" }
       ],
       "liveUrl": "https://example.com/pulsecloud",

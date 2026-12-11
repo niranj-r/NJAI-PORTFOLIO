@@ -338,13 +338,13 @@
   line-height: 0.9;
   font-size: 9rem;
   margin: 0 0 20px 0;
-  background: #FF4D00;
+  background: var(--color-accent);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 [data-theme="light"] .stock-not-found-404 {
-  background: linear-gradient(180deg, #ff0000 0%, #FF4D00 100%);
+  background: linear-gradient(180deg, #ff0000 0%, var(--color-accent) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

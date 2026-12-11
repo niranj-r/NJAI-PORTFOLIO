@@ -96,7 +96,7 @@
 }
 
 .sd-hero-scroll:hover .scroll-icon-circle {
-  background-color: #ff4d00;
+  background-color: var(--color-accent);
   color: #ffffff;
 }
 

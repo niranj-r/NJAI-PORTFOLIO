@@ -1,63 +1,42 @@
 # NJAI Portfolio
 
-Welcome to the NJAI Portfolio repository! This is a modern, interactive, and 3D-driven personal portfolio website built to showcase projects, skills, and experiences.
+Personal portfolio website for Niranj R, built with React, Framer Motion, Three.js (`@react-three/fiber`), and Sanity CMS.
 
-## 🚀 Tech Stack
+## Technology Stack
 
-This project is built using cutting-edge web technologies to ensure high performance, beautiful aesthetics, and a smooth user experience.
+- **Frontend:** React 19, Create React App (`react-scripts`)
+- **Animations & 3D:** Framer Motion, Three.js, `@react-three/fiber`, `@react-three/drei`, `@react-three/rapier`
+- **CMS:** Sanity (`@sanity/client`, `@sanity/image-url`, `@portabletext/react`)
+- **Image Optimization:** `sharp` (WebP conversion via `optimize.mjs`)
 
-- **React** (v19) - Core framework for building the user interface.
-- **Three.js & React Three Fiber** - For stunning 3D graphics and interactive web elements.
-- **Framer Motion** - To power fluid, dynamic micro-animations and page transitions.
-- **Sanity CMS** - Headless CMS for managing portfolio content dynamically.
-- **React Icons** - For beautiful, scalable vector icons.
+## Installation & Development
 
-## ✨ Features
+```bash
+npm install
+npm start
+```
 
-- **Interactive 3D Elements:** Engaging fluid blobs and background effects powered by Three.js.
-- **Dynamic Content:** Content is easily manageable via Sanity.io headless CMS.
-- **Smooth Animations:** Sleek micro-interactions and transitions with Framer Motion.
-- **Responsive Design:** Completely optimized for both desktop and mobile screens.
-
-## 🛠️ Getting Started
-
-### Prerequisites
-
-Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/your-username/njai-portfolio.git
-   cd njai-portfolio
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Set up Environment Variables:**
-   If you have Sanity CMS configured, ensure you have your `.env` variables set up (e.g., `REACT_APP_SANITY_PROJECT_ID`, `REACT_APP_SANITY_DATASET`).
-
-4. **Start the Development Server:**
-   ```bash
-   npm start
-   ```
-   Open [http://localhost:3000](http://localhost:3000) to view it in your browser. The page will reload if you make edits.
-
-## 📦 Build for Production
-
-To build the app for production, run:
+## Production Build
 
 ```bash
 npm run build
 ```
 
-This builds the app for production to the `build` folder. It correctly bundles React in production mode and optimizes the build for the best performance.
+## Project Structure
 
-## 📜 License
+- `src/pages/` — Route-level page components (`AboutPage.jsx`, `WorkPage.jsx`, `BlogPage.jsx`, etc.)
+- `src/components/` — Reusable UI, modal, and 3D museum components
+- `src/styles/` — Centralized design tokens (`variables.css`) and page/component stylesheets
+- `src/assets/` — Optimized `.webp` and `.svg` assets
+- `src/data/` — Static data (`works.json`, `blogs.json`, `rolesTimeline.js`)
+- `src/lib/` — Sanity client and GROQ queries
 
-This project is open-source and available under the [MIT License](LICENSE).
-#
+## CSS Architecture & Design Tokens
+
+- Global design tokens (brand/accent colors, neutral surfaces, font families, border radii, and transitions) are centralized in `src/styles/variables.css` and imported in `src/index.js`.
+- Page-specific stylesheets live in `src/styles/` with matching PascalCase filenames (e.g., `AboutPage.jsx` → `AboutPage.css`).
+
+## Image Optimization
+
+- All raster images in `src/assets/` are stored in `.webp` format (converted with `sharp` at `quality: 80`).
+- Vector logos and icons remain `.svg`.

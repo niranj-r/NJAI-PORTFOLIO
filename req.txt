@@ -1,0 +1,522 @@
+# Portfolio Codebase Refactoring & Optimization
+
+## 1. Primary Objective
+
+Perform a comprehensive structural refactoring, cleanup, optimization, and standardization of the existing portfolio codebase.
+
+The objective is to transform the existing codebase into a clean, maintainable, scalable, modular, and production-ready architecture WITHOUT changing the existing design.
+
+This is strictly a code quality and architecture improvement task, not a redesign.
+
+### Absolute Design Preservation Rule
+
+DO NOT:
+- Change the existing UI/UX design.
+- Modify layouts, spacing, dimensions, typography, or alignments.
+- Change existing colors, gradients, shadows, borders, or backgrounds.
+- Change animations, transitions, hover effects, or interaction behavior.
+- Modify responsive breakpoints or mobile layouts.
+- Replace existing components with visually different alternatives.
+- Remove any existing functionality.
+- Change content, text, images, or visual assets unless explicitly required for asset optimization.
+
+The final website must look and behave exactly as it did before refactoring.
+
+All modifications must be internally focused on code organization, maintainability, consistency, and performance.
+
+---
+
+## 2. CSS Architecture & Organization
+
+Establish a consistent and scalable CSS architecture.
+
+### 2.1 CSS Variables
+
+Centralize all reusable design values using CSS custom properties.
+
+Create a central design token file.
+
+Example:
+
+```css
+:root {
+  /* Brand Colors */
+  --color-primary: #000000;
+  --color-secondary: #ffffff;
+  --color-accent: #ff5100;
+
+  /* Backgrounds */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+
+  /* Typography */
+  --font-primary: 'Poppins', sans-serif;
+  --font-secondary: 'Lato', sans-serif;
+
+  /* Font Sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+}
+```
+
+IMPORTANT:
+- Do not blindly use the example values.
+- Extract the actual values from the existing codebase.
+- Preserve every existing color and its visual appearance.
+- Consolidate repeated values into variables.
+- Avoid creating unnecessary variables for one-off values unless they represent meaningful design tokens.
+- Use semantic variable names.
+- Avoid hardcoding reusable colors, spacing, typography, and other design tokens throughout individual stylesheets.
+
+### 2.2 CSS File Separation
+
+Every page must have its own corresponding CSS file with the same name.
+
+For example:
+
+```text
+pages/
+├── Home.jsx
+├── Home.css
+├── About.jsx
+├── About.css
+├── Projects.jsx
+├── Projects.css
+├── Skills.jsx
+├── Skills.css
+└── Contact.jsx
+    └── Contact.css
+```
+
+Adapt this structure to the existing framework and naming conventions.
+
+Requirements:
+- Each page-specific stylesheet must contain styles relevant to that page.
+- Shared styles must not be duplicated across page stylesheets.
+- Global styles must be centralized.
+- Component-specific styles should remain with their respective components.
+- Avoid creating one enormous stylesheet containing the entire application.
+- Maintain existing CSS selectors and class names wherever possible.
+- Do not introduce CSS conflicts between pages.
+
+### 2.3 Recommended CSS Architecture
+
+Organize styles into logical categories:
+
+```text
+src/
+└── styles/
+    ├── globals.css
+    ├── variables.css
+    ├── reset.css
+    ├── typography.css
+    ├── utilities.css
+    └── components/
+```
+
+Page styles should remain alongside their corresponding pages.
+
+### 2.4 CSS Cleanup
+
+Identify and remove:
+- Duplicate CSS declarations.
+- Redundant selectors.
+- Unused CSS classes.
+- Conflicting declarations.
+- Repeated media queries where safely consolidatable.
+- Overridden declarations that have no purpose.
+- Unnecessary `!important` declarations.
+- Dead CSS code.
+- Unused animations and keyframes.
+
+Do not remove a selector simply because it appears unused in static analysis. Check dynamic class names, JavaScript references, conditional rendering, and third-party integrations first.
+
+### 2.5 Naming Conventions
+
+Use meaningful and consistent names.
+
+Preferred:
+- `.hero-section`
+- `.project-card`
+- `.navigation-menu`
+- `.about-container`
+- `.contact-form`
+
+Avoid:
+- `.div1`
+- `.box2`
+- `.style-new`
+- `.temp-class`
+- `.section-final-2`
+
+Use consistent kebab-case for CSS classes and descriptive names for variables.
+
+---
+
+## 3. File Naming & Project Organization
+
+Audit and standardize the naming of every file and folder across the entire project.
+
+### 3.1 Meaningful File Names
+
+Every file must have a clear, descriptive, and purpose-specific name that accurately represents its contents and responsibility.
+
+Requirements:
+- Rename vague, generic, temporary, or misleading filenames.
+- Use names that clearly communicate what the file contains or does.
+- Maintain consistent naming conventions throughout the project.
+- Avoid duplicate or confusing filenames.
+- Remove unnecessary suffixes such as `final`, `new`, `updated`, `v2`, and `latest`.
+- Ensure filenames accurately correspond to their actual functionality.
+- Do not rename files arbitrarily or change names without understanding their purpose.
+
+Examples:
+
+**Avoid:**
+- `style1.css`
+- `HomeNew.jsx`
+- `image-final.png`
+- `component2.jsx`
+- `main2.js`
+- `test-final.css`
+
+**Preferred:**
+- `Home.jsx`
+- `Home.css`
+- `ProjectCard.jsx`
+- `NavigationBar.jsx`
+- `project-preview.webp`
+- `global-styles.css`
+
+### 3.2 Matching Page and CSS Filenames
+
+Every page must have its own corresponding CSS file with exactly the same base filename.
+
+Examples:
+
+```text
+Home.jsx          → Home.css
+About.jsx         → About.css
+Projects.jsx      → Projects.css
+Skills.jsx        → Skills.css
+Contact.jsx       → Contact.css
+Experience.jsx    → Experience.css
+```
+
+Apply the same principle to reusable components wherever component-specific styling exists:
+
+```text
+Navbar.jsx        → Navbar.css
+Footer.jsx        → Footer.css
+ProjectCard.jsx   → ProjectCard.css
+```
+
+### 3.3 Naming Conventions
+
+Maintain consistent naming conventions:
+
+- React components and page files: PascalCase.
+- CSS files corresponding to components/pages: Same PascalCase filename.
+- CSS class names: kebab-case.
+- JavaScript utility files: camelCase or descriptive kebab-case, consistently.
+- Image and asset files: descriptive kebab-case.
+- Folders: Consistent PascalCase or kebab-case, depending on their role.
+
+### 3.4 File Organization
+
+Organize files according to their actual responsibility.
+
+- Keep each page and its corresponding stylesheet together.
+- Keep reusable components separate from pages.
+- Keep global CSS separate from page-specific CSS.
+- Keep design tokens centralized.
+- Group related assets logically.
+- Avoid unnecessary directory nesting.
+- Avoid creating multiple files that serve the same purpose.
+
+### 3.5 Important Restrictions
+
+- Do not rename files just for aesthetic consistency.
+- Check and update every import, reference, route, and asset path after renaming.
+- Preserve existing functionality.
+- Do not create redundant CSS files.
+- Do not merge separate page stylesheets into a single global stylesheet.
+- Do not introduce a new naming convention halfway through the project.
+
+**Expected outcome:** Every filename should be immediately understandable, accurately describe its contents, and follow a consistent project-wide naming convention.
+---
+
+## 4. Image & Asset Optimization
+
+Audit every image in the entire project.
+
+### 4.1 WebP Conversion
+
+- Identify all PNG, JPG, and JPEG images.
+- Check which images have already been converted to WebP.
+- Convert all eligible raster images to WebP.
+- Preserve image dimensions, aspect ratios, transparency, and visual quality.
+- Use appropriate compression settings.
+- Verify the converted files visually.
+
+### 4.2 Original File Management
+
+After successful conversion and verification:
+
+- Remove redundant original PNG/JPG/JPEG files from the production asset directory.
+- Retain SVG files as SVG.
+- Do not convert logos or vector assets unnecessarily.
+- Preserve original files in a separate backup directory outside the production asset directory if needed.
+- Never delete an original until its replacement has been verified and all references have been updated.
+
+### 4.3 Asset Naming
+
+Use descriptive filenames based on the actual content.
+
+Examples:
+
+```text
+profile-photo.webp
+project-zyra-preview.webp
+project-sharensplit-preview.webp
+portfolio-hero-background.webp
+about-section-illustration.webp
+```
+
+Avoid:
+
+```text
+IMG_2024.webp
+image-final.webp
+pic1.webp
+new-image-2.webp
+```
+
+### 4.4 Asset References
+
+- Update every reference to converted images.
+- Verify all imports and asset paths.
+- Remove broken or unused references.
+- Ensure images load correctly in development and production.
+- Use lazy loading for appropriate below-the-fold images.
+- Preserve existing image positioning, object-fit, and display behavior.
+
+---
+
+## 5. JavaScript / React Code Quality
+
+Audit the application logic without changing functionality.
+
+Requirements:
+
+- Remove unused imports and variables.
+- Remove duplicate functions.
+- Eliminate dead code.
+- Simplify unnecessarily complex expressions.
+- Extract reusable logic where appropriate.
+- Avoid unnecessary component re-renders.
+- Use appropriate React hooks.
+- Avoid unnecessary state.
+- Maintain proper component responsibilities.
+- Keep components modular and readable.
+- Preserve existing event handlers and interactions.
+- Ensure all routes continue working.
+- Preserve existing API integrations and data flow.
+
+Do not perform unnecessary rewrites or introduce new dependencies simply to refactor existing functionality.
+
+---
+
+## 6. Code Formatting & Standards
+
+Apply consistent formatting throughout the project.
+
+Standards:
+- Consistent indentation.
+- Consistent quotation style.
+- Meaningful variable and function names.
+- Descriptive component names.
+- Logical code grouping.
+- Clean import ordering.
+- Proper spacing between logical code sections.
+- Consistent file naming.
+- No unexplained abbreviations.
+- No unnecessary comments.
+- Remove outdated comments.
+
+Add comments only where they explain non-obvious logic or architectural decisions.
+
+---
+
+## 7. Performance Optimization
+
+Identify opportunities to improve performance without compromising visual output.
+
+Check:
+- Image sizes and formats.
+- Unnecessary JavaScript execution.
+- Duplicate dependencies.
+- Unnecessary component rendering.
+- Unused packages.
+- Bundle size.
+- CSS duplication.
+- Lazy loading opportunities.
+- Asset loading strategy.
+- Font loading and font-display behavior.
+
+Do not introduce aggressive optimization techniques that change animations, loading sequences, or visual behavior.
+
+---
+
+## 8. Dependency & Configuration Audit
+
+Inspect:
+- package.json
+- Lock files.
+- Build configuration.
+- Vite/Webpack configuration, if applicable.
+- Routing configuration.
+- Environment variables.
+- Asset paths.
+
+Remove dependencies only when confirmed unused.
+
+Do not update major package versions or change build tooling as part of this task unless strictly necessary and explicitly justified.
+
+Never expose or modify secret environment variables unnecessarily.
+
+---
+
+## 9. Validation & Testing
+
+After completing the refactoring:
+
+1. Run the existing build command.
+2. Resolve all build errors.
+3. Check for missing imports.
+4. Check for broken asset references.
+5. Check browser console errors.
+6. Verify every route.
+7. Verify desktop responsiveness.
+8. Verify tablet responsiveness.
+9. Verify mobile responsiveness.
+10. Verify all interactions and animations.
+11. Verify all converted WebP images.
+12. Check that no functionality has been lost.
+
+Compare the refactored website against the original implementation.
+
+The refactored version must retain the same visual appearance.
+
+If a refactoring introduces a visual regression, fix it before considering the task complete.
+
+---
+
+## 10. Final Documentation
+
+Create or update a README.md containing:
+
+- Project overview.
+- Technology stack.
+- Installation instructions.
+- Development commands.
+- Production build commands.
+- Project directory structure.
+- CSS architecture explanation.
+- Design token usage.
+- Asset naming conventions.
+- Image optimization details.
+
+Also create a `REFACTORING_REPORT.md` containing:
+
+1. Original codebase issues identified.
+2. Changes made.
+3. Files created.
+4. Files renamed.
+5. Files moved.
+6. Files removed.
+7. CSS variables centralized.
+8. Duplicate code removed.
+9. Images converted to WebP.
+10. Original image files removed or backed up.
+11. Performance improvements.
+12. Build and validation results.
+13. Known remaining issues.
+
+---
+
+## 11. Execution Strategy
+
+Work in the following order:
+
+PHASE 1 — Audit
+- Inspect the entire codebase.
+- Understand the current architecture.
+- Identify dependencies and file relationships.
+- Document the existing design and functionality.
+- Identify all cleanup opportunities.
+
+PHASE 2 — Architecture
+- Establish the directory structure.
+- Centralize CSS variables.
+- Define naming conventions.
+- Separate global, component, and page styles.
+
+PHASE 3 — Refactoring
+- Refactor CSS.
+- Refactor JavaScript/React.
+- Remove redundant code.
+- Standardize filenames.
+- Organize imports and assets.
+
+PHASE 4 — Asset Optimization
+- Convert eligible images to WebP.
+- Update all references.
+- Verify conversions.
+- Remove redundant originals after verification.
+
+PHASE 5 — Validation
+- Run builds.
+- Check functionality.
+- Check responsiveness.
+- Compare visual output.
+- Fix regressions.
+
+PHASE 6 — Documentation
+- Update README.md.
+- Generate REFACTORING_REPORT.md.
+- Document unresolved issues.
+
+### Final Instructions
+
+- Do not redesign the portfolio.
+- Do not make subjective UI improvements.
+- Do not replace existing visual implementations.
+- Do not sacrifice existing functionality for cleaner code.
+- Do not perform blind bulk replacements.
+- Do not delete files without checking references.
+- Do not introduce unnecessary dependencies.
+- Do not change the existing technology stack.
+
+Prioritize correctness, maintainability, consistency, and visual fidelity.
+
+**Success Criteria:** The portfolio should look and function exactly as before, but its underlying codebase should be significantly cleaner, better organized, easier to maintain, and ready for future development.

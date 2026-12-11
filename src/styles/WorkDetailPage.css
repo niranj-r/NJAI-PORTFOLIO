@@ -169,7 +169,7 @@
 }
 
 .wd-scroll-btn:hover .wd-scroll-circle {
-  background-color: #ff4d00;
+  background-color: var(--color-accent);
   color: #ffffff;
   transform: translateY(3px);
 }

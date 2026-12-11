@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import "../styles/Testimonials.css";
-import srLogo from '../assets/sr-logo.png';
-import srPhoto from '../assets/sr-photo.png';
+import srLogo from '../assets/sr-logo.webp';
+import srPhoto from '../assets/sr-photo.webp';
 
 const testimonialsData = [
   {

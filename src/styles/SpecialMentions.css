@@ -46,7 +46,7 @@
 .sm-script {
   font-family: 'Brush Script MT', 'Caveat', 'Dancing Script', cursive;
   font-size: 2.5rem;
-  color: #D67A55;
+  color: var(--color-accent-warm);
   align-self: flex-end;
   text-align: right;
   line-height: 0.85;
@@ -157,7 +157,7 @@
 }
 
 .sd-hero-scroll:hover .scroll-icon-circle {
-  background-color: #ff4d00;
+  background-color: var(--color-accent);
   color: #ffffff;
 }
 
@@ -198,7 +198,7 @@
 }
 
 .sm-intro .sm-highlight-para {
-  color: #D67A55;
+  color: var(--color-accent-warm);
   margin: 1.5rem 0;
 }
 
@@ -271,7 +271,7 @@
 
 .sm-person-number {
   font-size: 1.5rem;
-  color: #D67A55;
+  color: var(--color-accent-warm);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   margin-bottom: 15px;
 }
@@ -279,7 +279,7 @@
 .sm-person-number-line {
   width: 1px;
   height: 100px;
-  background-color: #D67A55;
+  background-color: var(--color-accent-warm);
   opacity: 0.5;
 }
 
@@ -326,7 +326,7 @@
 
 .sm-person-role {
   font-size: 1rem;
-  color: #D67A55;
+  color: var(--color-accent-warm);
   font-style: italic;
   margin-bottom: 1.5rem;
 }
@@ -472,7 +472,7 @@
 .sm-memories-title {
   font-size: 0.9rem;
   letter-spacing: 0.1em;
-  color: #D67A55;
+  color: var(--color-accent-warm);
   font-weight: 700;
   text-transform: uppercase;
   margin-bottom: 2rem;
@@ -513,18 +513,18 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid #D67A55;
+  border: 1px solid var(--color-accent-warm);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #D67A55;
+  color: var(--color-accent-warm);
   cursor: pointer;
   flex-shrink: 0;
   transition: all 0.3s ease;
 }
 
 .sm-memories-next:hover {
-  background-color: #D67A55;
+  background-color: var(--color-accent-warm);
   color: white;
 }
 
@@ -704,7 +704,7 @@
 
 /* Inline style replacements */
 .sm-orange-text {
-  color: #D67A55;
+  color: var(--color-accent-warm);
 }
 
 [data-theme="dark"] .sm-page {
