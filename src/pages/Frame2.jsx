@@ -132,7 +132,12 @@ export default function Frame2({ theme }) {
         <a href="https://www.instagram.com/cre.a.tor_nj/" className="frame-icon"><i className="fab fa-instagram"></i></a>
         <a href="https://github.com/niranj-r" className="frame-icon"><i className="fab fa-github"></i></a>
 
-        <a href="mailto:[EMAIL_ADDRESS]" className="frame-icon frame-gmail">
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=niranj.njai@gmail.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="frame-icon frame-gmail"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 18 14"

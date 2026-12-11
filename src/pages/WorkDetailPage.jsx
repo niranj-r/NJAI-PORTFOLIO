@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { FiArrowDown, FiArrowLeft } from 'react-icons/fi';
 import { client } from '../lib/sanity';
 import { WORK_DETAIL_QUERY } from '../lib/queries';
@@ -123,7 +124,13 @@ const WorkDetailPage = ({ onBack, onNotFound, projectTitle }) => {
         </button>
       </div>
 
-      <div className="wd-hero">
+      <motion.div
+        className="wd-hero"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
         <span className="wd-type-badge">{getWorkBadgeLabel(project)}</span>
         <h1 className="wd-hero-title">{project.title}</h1>
         {(project.shortDescription || project.subtitle || project.projectType) && (
@@ -209,7 +216,13 @@ const WorkDetailPage = ({ onBack, onNotFound, projectTitle }) => {
         </button>
 
         {coverImage && (
-          <div className="wd-hero-image-wrapper">
+          <motion.div
+            className="wd-hero-image-wrapper"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          >
             <img
               src={getImageUrl(coverImage)}
               alt={getProjectCardImageAlt(project)}
@@ -220,11 +233,14 @@ const WorkDetailPage = ({ onBack, onNotFound, projectTitle }) => {
                 {project.coverImage.caption}
               </span>
             )}
-          </div>
+          </motion.div>
         )}
-      </div>
+      </motion.div>
 
-      <div ref={detailsRef} className="wd-details-container">
+      <div
+        ref={detailsRef}
+        className="wd-details-container"
+      >
         {/* Common Overview & Objectives */}
         <DetailSection label="OVERVIEW" title={<>Project Overview<br />&amp; Objectives.</>}>
           {renderTextCard('Project Overview', overview, 'overview')}

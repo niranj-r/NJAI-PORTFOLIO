@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { PortableText } from '@portabletext/react';
 import { FiDownload, FiExternalLink } from 'react-icons/fi';
 import { getImageUrl } from '../../utils/getImageUrl';
@@ -76,13 +77,20 @@ export const DetailSection = ({ label, title, children, style }) => {
   if (validChildren.length === 0) return null;
 
   return (
-    <div className="wd-details-section" style={style}>
+    <motion.div
+      className="wd-details-section"
+      style={style}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
       <div className="wd-details-left">
         {label && <span className="wd-about-label">{label}</span>}
         {title && <h2 className="wd-about-title">{title}</h2>}
       </div>
       <div className="wd-details-right">{validChildren}</div>
-    </div>
+    </motion.div>
   );
 };
 

@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { FiArrowLeft, FiArrowDown } from 'react-icons/fi';
 import "../styles/ServiceDetailPage.css";
 import imgDesignExperience from '../assets/Services/DESIGN&EXPERIENCE.webp';
@@ -36,7 +37,13 @@ const ServiceDetailPage = ({ onBack, targetSection = null }) => {
       </div>
 
       {/* Hero Section */}
-      <div className="sd-hero">
+      <motion.div
+        className="sd-hero"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.2 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
         <h1 className="sd-hero-title">
           Dev <br /> Design <br /> <em>& Branding</em>
         </h1>
@@ -58,10 +65,17 @@ const ServiceDetailPage = ({ onBack, targetSection = null }) => {
             className="sd-hero-image"
           />
         </div>
-      </div>
+      </motion.div>
 
       {/* Stats Row */}
-      <div id="sd-stats-row" className="sd-stats-row">
+      <motion.div
+        id="sd-stats-row"
+        className="sd-stats-row"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.25 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
         <div className="sd-stat">
           <p>PROJECTS</p>
           <h2>30+</h2>
@@ -78,13 +92,20 @@ const ServiceDetailPage = ({ onBack, targetSection = null }) => {
           <p>LINES OF CODE</p>
           <h2>250K+</h2>
         </div>
-      </div>
+      </motion.div>
 
       {/* Details Sections */}
       <div id="sd-sections-container" className="sd-sections-container">
 
         {/* Section 1 */}
-        <div id="service-design" className="sd-section-block">
+        <motion.div
+          id="service-design"
+          className="sd-section-block"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
           <div className="sd-section-header">
             <span className="sd-section-category">DESIGN & EXPERIENCE</span>
             <h2 className="sd-section-title">Designing Experiences That<br />People Remember</h2>
@@ -110,10 +131,17 @@ const ServiceDetailPage = ({ onBack, targetSection = null }) => {
               <p className="sd-feature-text">Prototypes turn ideas into reality before the coding even starts. They are the perfect way to test, tweak, and perfect the experience so that every detail hits the mark.</p>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Section 2 */}
-        <div id="service-development" className="sd-section-block">
+        <motion.div
+          id="service-development"
+          className="sd-section-block"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
           <div className="sd-section-header">
             <span className="sd-section-category">DEVELOPMENT</span>
             <h2 className="sd-section-title">Building Fast, Scalable<br />Digital Products</h2>
@@ -139,10 +167,17 @@ const ServiceDetailPage = ({ onBack, targetSection = null }) => {
               <p className="sd-feature-text">True optimization is about removing the friction. It means fine-tuning every asset and streamlining the code so the final product loads instantly, runs smoothly, and feels completely effortless.</p>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Section 3 */}
-        <div id="service-branding" className="sd-section-block">
+        <motion.div
+          id="service-branding"
+          className="sd-section-block"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
           <div className="sd-section-header">
             <span className="sd-section-category">BRAND IDENTITY</span>
             <h2 className="sd-section-title">Building Brands That Leave an<br />Impression</h2>
@@ -172,7 +207,7 @@ const ServiceDetailPage = ({ onBack, targetSection = null }) => {
               <p className="sd-feature-text">Comprehensive design systems and brand guidelines ensure consistency across websites, social media, presentations, marketing materials, and every future brand interaction.</p>
             </div>
           </div>
-        </div>
+        </motion.div>
 
       </div>
     </div >
