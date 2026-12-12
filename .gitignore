@@ -28,3 +28,9 @@ yarn-error.log*
 .env*.local
 
 .env
+
+cms/
+scripts/
+
+AdminPage.jsx
+AdminPage.css

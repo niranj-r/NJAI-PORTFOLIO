@@ -1,522 +1,716 @@
-# Portfolio Codebase Refactoring & Optimization
+# PROJECT: Build a Local-First CMS for My Existing Portfolio
 
-## 1. Primary Objective
+## 1. Project Objective
 
-Perform a comprehensive structural refactoring, cleanup, optimization, and standardization of the existing portfolio codebase.
+I want to completely replace the active Sanity CMS integration in my existing portfolio with a custom, locally operated CMS.
 
-The objective is to transform the existing codebase into a clean, maintainable, scalable, modular, and production-ready architecture WITHOUT changing the existing design.
+The CMS must be developed as a **separate, self-contained module inside the existing repository**, preferably in a folder named `local-cms/`.
 
-This is strictly a code quality and architecture improvement task, not a redesign.
+This CMS should allow me to manage all portfolio content through a locally hosted admin dashboard.
 
-### Absolute Design Preservation Rule
+Whenever I create, update, delete, reorder or upload content through the CMS:
 
-DO NOT:
-- Change the existing UI/UX design.
-- Modify layouts, spacing, dimensions, typography, or alignments.
-- Change existing colors, gradients, shadows, borders, or backgrounds.
-- Change animations, transitions, hover effects, or interaction behavior.
-- Modify responsive breakpoints or mobile layouts.
-- Replace existing components with visually different alternatives.
-- Remove any existing functionality.
-- Change content, text, images, or visual assets unless explicitly required for asset optimization.
+1. The CMS must write the corresponding content directly into the existing portfolio's source files.
+2. All uploaded images must be saved inside the project's normal asset directories.
+3. Images must automatically be converted into optimized WebP files.
+4. The generated content must be immediately usable by the existing portfolio through normal imports.
+5. The actual portfolio must not need to communicate with the CMS or any backend when running in production.
 
-The final website must look and behave exactly as it did before refactoring.
-
-All modifications must be internally focused on code organization, maintainability, consistency, and performance.
+**This is a local-first, file-based CMS. It must not require Firebase, MongoDB, MySQL, Supabase, Cloudinary, Sanity or any other external service.**
 
 ---
 
-## 2. CSS Architecture & Organization
+# 2. CRITICAL: Preserve Sanity as a Fallback
 
-Establish a consistent and scalable CSS architecture.
+This is the first task. Do not immediately remove or overwrite the existing Sanity implementation.
 
-### 2.1 CSS Variables
+### Phase 1: Sanity isolation
 
-Centralize all reusable design values using CSS custom properties.
+Before developing anything:
 
-Create a central design token file.
+1. Scan the entire repository.
+2. Identify every file, component, hook, utility and configuration related to Sanity.
+3. Identify all Sanity imports and API calls.
+4. Identify all components that consume Sanity-returned data.
+5. Identify the schemas and their field definitions.
+6. Document how the existing portfolio currently receives and displays its content.
 
-Example:
+The previous integration has included:
 
-```css
-:root {
-  /* Brand Colors */
-  --color-primary: #000000;
-  --color-secondary: #ffffff;
-  --color-accent: #ff5100;
+- `src/lib/sanity.js`
+- `@sanity/client`
+- `@sanity/image-url`
+- `@portabletext/react`
+- Sanity environment variables.
 
-  /* Backgrounds */
-  --bg-primary: #ffffff;
-  --bg-secondary: #f5f5f5;
+Check the actual repository to establish what is currently present.
 
-  /* Typography */
-  --font-primary: 'Poppins', sans-serif;
-  --font-secondary: 'Lato', sans-serif;
+### Disable the existing Sanity integration
 
-  /* Font Sizes */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.5rem;
+Once the audit is complete:
 
-  /* Spacing */
-  --spacing-xs: 0.25rem;
-  --spacing-sm: 0.5rem;
-  --spacing-md: 1rem;
-  --spacing-lg: 1.5rem;
-  --spacing-xl: 2rem;
+- Comment out the active Sanity imports and integrations.
+- Disable Sanity API requests.
+- Disable Sanity-dependent content fetching.
+- Disable Sanity-dependent image URL generation.
+- Prevent Sanity from being initialized during normal portfolio execution.
 
-  /* Border Radius */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
+Do not delete the original Sanity implementation.
 
-  /* Transitions */
-  --transition-fast: 150ms ease;
-  --transition-normal: 300ms ease;
+Preserve the original files in their existing locations wherever practical. If changes are necessary, retain recoverable copies under an appropriate legacy backup directory.
+
+### Fallback requirement
+
+Implement a content-source configuration:
+
+`local` = New local CMS-generated content.
+
+`sanity` = Original Sanity integration.
+
+The default source must be `local`.
+
+Keep the original Sanity integration recoverable, including its dependencies and configuration information.
+
+Do not uninstall Sanity packages or delete environment variables during this migration.
+
+I must be able to switch back to Sanity without rebuilding the entire website.
+
+---
+
+# 3. Repository Architecture
+
+First inspect the existing project and understand its framework, folder structure, import aliases, build process and conventions.
+
+Do not blindly restructure the existing application.
+
+Create a structure similar to the following, adapting it to the actual repository:
+
+```text
+portfolio/
+│
+├── local-cms/
+│   ├── admin/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── layouts/
+│   │   ├── styles/
+│   │   ├── hooks/
+│   │   └── utils/
+│   │
+│   ├── server/
+│   │   ├── routes/
+│   │   ├── controllers/
+│   │   ├── services/
+│   │   ├── middleware/
+│   │   └── utils/
+│   │
+│   ├── config/
+│   │   ├── contentSchema.js
+│   │   └── cmsConfig.js
+│   │
+│   ├── package.json
+│   └── README.md
+│
+├── src/
+│   └── ...
+│
+├── sanity/
+│
+└── ...
+```
+
+The directory structure is illustrative. Do not duplicate existing data directories or create unnecessary parallel structures.
+
+The CMS must remain isolated from the main portfolio application.
+
+---
+
+# 4. Content Schema Migration
+
+This is one of the most important parts.
+
+Since there is currently no actual content stored in Sanity, I only need the existing schema and field structure migrated.
+
+**Do not invent a completely new content structure.**
+
+Inspect all existing Sanity schema definitions and recreate them in the local CMS.
+
+For each content type, preserve:
+
+- Document name.
+- Field names.
+- Field types.
+- Field labels.
+- Field descriptions.
+- Required/optional status.
+- Default values.
+- Validation rules.
+- Reference relationships.
+- Array structures.
+- Nested objects.
+- Image fields.
+- Rich-text fields.
+- Slug generation rules.
+- Any existing ordering or sorting logic.
+
+If Sanity uses references between documents, recreate those relationships using stable local IDs.
+
+For rich-text content, implement a portable local representation that can be rendered by the existing portfolio without losing formatting.
+
+The CMS should dynamically generate its forms from the schema definitions wherever practical.
+
+For example, if the schema defines:
+
+```js
+{
+  name: "project",
+  fields: [
+    {
+      name: "title",
+      type: "string",
+      required: true
+    },
+    {
+      name: "description",
+      type: "text"
+    },
+    {
+      name: "thumbnail",
+      type: "image"
+    }
+  ]
 }
 ```
 
-IMPORTANT:
-- Do not blindly use the example values.
-- Extract the actual values from the existing codebase.
-- Preserve every existing color and its visual appearance.
-- Consolidate repeated values into variables.
-- Avoid creating unnecessary variables for one-off values unless they represent meaningful design tokens.
-- Use semantic variable names.
-- Avoid hardcoding reusable colors, spacing, typography, and other design tokens throughout individual stylesheets.
+The CMS should automatically generate the corresponding content management form.
 
-### 2.2 CSS File Separation
+Avoid manually duplicating field definitions across multiple components.
 
-Every page must have its own corresponding CSS file with the same name.
+Create one central schema configuration.
+
+### Important
+
+The final schemas must be based on the actual existing Sanity definitions, not just the illustrative example above.
+
+---
+
+# 5. CMS Dashboard
+
+Build a dedicated administration interface.
+
+It should be accessible locally, preferably through:
+
+`http://localhost:4174/admin`
+
+Choose an available port if this conflicts with the existing development environment.
+
+### Dashboard requirements
+
+Create a clean, premium, modern administrative dashboard.
+
+The interface should include:
+
+**Sidebar**
+- Dashboard
+- Projects
+- Experience
+- Education
+- Skills
+- Blog
+- Other existing Sanity content types
+- Media Library
+- Settings
+
+Only include sections that correspond to actual portfolio content types.
+
+**Dashboard overview**
+
+Display:
+
+- Total projects.
+- Total experience entries.
+- Total blog posts.
+- Total uploaded media.
+- Last content modification.
+- Quick content creation actions.
+- Recent updates.
+
+All statistics must come from the local files.
+
+### Content management
+
+For every content type, implement:
+
+- View all entries.
+- Create entry.
+- Edit entry.
+- Delete entry.
+- Duplicate entry.
+- Search.
+- Filter.
+- Sort.
+- Reorder where applicable.
+- Form validation.
+- Save confirmation.
+- Unsaved changes warning.
+
+Support automatic slug generation, with the ability to manually edit the slug.
+
+Ensure IDs remain stable when editing existing content.
+
+Deletion should include a confirmation step.
+
+---
+
+# 6. Image and Media Management
+
+This is a critical feature.
+
+I want uploaded images to become actual files inside my portfolio repository.
+
+Do not store image data as Base64 strings in JSON.
+
+### Upload workflow
+
+When an image is uploaded:
+
+1. Accept the image through the local admin interface.
+2. Validate its file type and size.
+3. Generate a safe filename.
+4. Convert the image into WebP using Sharp.
+5. Optimize its dimensions and quality.
+6. Save the resulting file in the appropriate asset directory.
+7. Return its relative path.
+8. Store that relative path in the corresponding content JSON file.
+
+Example:
+
+Uploaded:
+
+`My-Project-Thumbnail.png`
+
+Generated:
+
+`src/assets/projects/my-project-thumbnail.webp`
+
+Stored in content:
+
+```json
+{
+  "thumbnail": "/assets/projects/my-project-thumbnail.webp"
+}
+```
+
+Adapt the path convention to the existing project's bundler and asset-import requirements.
+
+### Image optimization
+
+Implement:
+
+- WebP conversion.
+- Configurable quality settings.
+- Maximum dimension constraints.
+- Aspect-ratio preservation.
+- Automatic resizing for oversized images.
+- Filename sanitization.
+- Duplicate filename handling.
+- Error handling for unsupported formats.
+
+Use sensible default WebP quality, approximately 80–85.
+
+Do not unnecessarily upscale small images.
+
+Do not destroy or overwrite an existing image when another file has the same name.
+
+### Media Library
+
+Create a media library where I can:
+
+- View uploaded images.
+- Search images by filename.
+- Preview images.
+- See dimensions and file size.
+- Copy the relative asset path.
+- Delete unused images.
+- See where an image is referenced, where feasible.
+
+Do not allow deletion of an image that is still referenced by published content without explicit confirmation.
+
+If an image is replaced, handle the old asset safely.
+
+---
+
+# 7. File-Based Content Generation
+
+The CMS must write content into actual source files.
+
+This is not a traditional database-backed CMS.
+
+The source of truth should be the generated local files.
 
 For example:
 
-```text
-pages/
-├── Home.jsx
-├── Home.css
-├── About.jsx
-├── About.css
-├── Projects.jsx
-├── Projects.css
-├── Skills.jsx
-├── Skills.css
-└── Contact.jsx
-    └── Contact.css
+`src/data/projects.json`
+
+```json
+[
+  {
+    "id": "project-001",
+    "title": "Project Name",
+    "slug": "project-name",
+    "description": "Project description",
+    "thumbnail": "/assets/projects/project-name.webp",
+    "technologies": ["React", "Firebase"],
+    "featured": true,
+    "order": 1
+  }
+]
 ```
 
-Adapt this structure to the existing framework and naming conventions.
+This is only an illustrative example. Use the real Sanity schemas.
 
-Requirements:
-- Each page-specific stylesheet must contain styles relevant to that page.
-- Shared styles must not be duplicated across page stylesheets.
-- Global styles must be centralized.
-- Component-specific styles should remain with their respective components.
-- Avoid creating one enormous stylesheet containing the entire application.
-- Maintain existing CSS selectors and class names wherever possible.
-- Do not introduce CSS conflicts between pages.
+### Requirements
 
-### 2.3 Recommended CSS Architecture
+- Every content type should have its own appropriately named data file.
+- Use consistent JSON formatting and indentation.
+- Preserve Unicode characters.
+- Validate data before writing.
+- Prevent malformed JSON.
+- Use atomic file writes to avoid corrupting files during interrupted operations.
+- Maintain stable IDs.
+- Preserve ordering.
+- Avoid duplicate entries.
+- Support empty collections.
 
-Organize styles into logical categories:
+When content is saved through the CMS, the corresponding file should be updated immediately.
 
-```text
-src/
-└── styles/
-    ├── globals.css
-    ├── variables.css
-    ├── reset.css
-    ├── typography.css
-    ├── utilities.css
-    └── components/
+The portfolio must be able to import the resulting files directly.
+
+Example:
+
+```js
+import projects from "./data/projects.json";
 ```
 
-Page styles should remain alongside their corresponding pages.
+Adapt import syntax to the existing framework.
 
-### 2.4 CSS Cleanup
+### Data safety
 
-Identify and remove:
-- Duplicate CSS declarations.
-- Redundant selectors.
-- Unused CSS classes.
-- Conflicting declarations.
-- Repeated media queries where safely consolidatable.
-- Overridden declarations that have no purpose.
-- Unnecessary `!important` declarations.
-- Dead CSS code.
-- Unused animations and keyframes.
+Implement automatic backups before destructive modifications.
 
-Do not remove a selector simply because it appears unused in static analysis. Check dynamic class names, JavaScript references, conditional rendering, and third-party integrations first.
+Keep backups in a dedicated directory, with a reasonable retention policy.
 
-### 2.5 Naming Conventions
+Do not overwrite unrelated source files.
 
-Use meaningful and consistent names.
-
-Preferred:
-- `.hero-section`
-- `.project-card`
-- `.navigation-menu`
-- `.about-container`
-- `.contact-form`
-
-Avoid:
-- `.div1`
-- `.box2`
-- `.style-new`
-- `.temp-class`
-- `.section-final-2`
-
-Use consistent kebab-case for CSS classes and descriptive names for variables.
+Never automatically delete entire directories during CMS operations.
 
 ---
 
-## 3. File Naming & Project Organization
+# 8. Connect the CMS to the Existing Portfolio
 
-Audit and standardize the naming of every file and folder across the entire project.
+After implementing the CMS, integrate the generated content into the existing portfolio.
 
-### 3.1 Meaningful File Names
+Identify every component currently using Sanity data.
 
-Every file must have a clear, descriptive, and purpose-specific name that accurately represents its contents and responsibility.
+Replace its active data source with the corresponding local JSON imports.
 
-Requirements:
-- Rename vague, generic, temporary, or misleading filenames.
-- Use names that clearly communicate what the file contains or does.
-- Maintain consistent naming conventions throughout the project.
-- Avoid duplicate or confusing filenames.
-- Remove unnecessary suffixes such as `final`, `new`, `updated`, `v2`, and `latest`.
-- Ensure filenames accurately correspond to their actual functionality.
-- Do not rename files arbitrarily or change names without understanding their purpose.
+Ensure:
 
-Examples:
+- Existing layouts remain unchanged.
+- Existing animations remain unchanged.
+- Existing typography remains unchanged.
+- Existing colors remain unchanged.
+- Existing responsive behaviour remains unchanged.
+- Existing routes remain unchanged.
+- Existing project cards remain unchanged visually.
+- Existing blog detail pages continue to work.
+- Existing image rendering remains functional.
 
-**Avoid:**
-- `style1.css`
-- `HomeNew.jsx`
-- `image-final.png`
-- `component2.jsx`
-- `main2.js`
-- `test-final.css`
+Do not redesign the portfolio.
 
-**Preferred:**
-- `Home.jsx`
-- `Home.css`
-- `ProjectCard.jsx`
-- `NavigationBar.jsx`
-- `project-preview.webp`
-- `global-styles.css`
+Do not modify the website's visual identity.
 
-### 3.2 Matching Page and CSS Filenames
+This task is strictly about replacing the content infrastructure.
 
-Every page must have its own corresponding CSS file with exactly the same base filename.
+### Important: Image compatibility
 
-Examples:
+Ensure image paths work with the actual bundler.
+
+Do not assume that a string beginning with `/assets/` will automatically work if the existing project requires imported asset URLs.
+
+Choose a consistent implementation that works both locally and during production builds.
+
+---
+
+# 9. Local CMS Backend
+
+Build a small Node.js backend to handle local filesystem operations.
+
+Use Express or an equivalent lightweight local server.
+
+Suggested endpoints:
 
 ```text
-Home.jsx          → Home.css
-About.jsx         → About.css
-Projects.jsx      → Projects.css
-Skills.jsx        → Skills.css
-Contact.jsx       → Contact.css
-Experience.jsx    → Experience.css
+GET    /api/health
+
+GET    /api/content/:type
+POST   /api/content/:type
+PUT    /api/content/:type/:id
+DELETE /api/content/:type/:id
+
+POST   /api/media/upload
+GET    /api/media
+DELETE /api/media/:filename
+
+GET    /api/dashboard/stats
+GET    /api/schema
 ```
 
-Apply the same principle to reusable components wherever component-specific styling exists:
+These endpoints are illustrative. Adjust them to the final implementation.
 
-```text
-Navbar.jsx        → Navbar.css
-Footer.jsx        → Footer.css
-ProjectCard.jsx   → ProjectCard.css
+### Security requirements
+
+- Bind the server exclusively to `127.0.0.1`.
+- Never expose filesystem operations to arbitrary paths.
+- Prevent directory traversal.
+- Validate every incoming content object.
+- Restrict upload formats.
+- Limit upload sizes.
+- Sanitize filenames.
+- Validate requested content types against the schema whitelist.
+- Do not allow arbitrary file writes.
+- Never expose the local server to the public internet.
+- Do not add credentials or secrets to frontend code.
+
+This is a local administration tool, not a publicly accessible CMS.
+
+---
+
+# 10. CMS Startup and Developer Experience
+
+I want to start the CMS easily.
+
+Prefer a single command:
+
+```bash
+npm run cms
 ```
 
-### 3.3 Naming Conventions
+This should start the CMS interface and its local backend.
 
-Maintain consistent naming conventions:
+Also maintain the existing portfolio development command.
 
-- React components and page files: PascalCase.
-- CSS files corresponding to components/pages: Same PascalCase filename.
-- CSS class names: kebab-case.
-- JavaScript utility files: camelCase or descriptive kebab-case, consistently.
-- Image and asset files: descriptive kebab-case.
-- Folders: Consistent PascalCase or kebab-case, depending on their role.
+For example:
 
-### 3.4 File Organization
-
-Organize files according to their actual responsibility.
-
-- Keep each page and its corresponding stylesheet together.
-- Keep reusable components separate from pages.
-- Keep global CSS separate from page-specific CSS.
-- Keep design tokens centralized.
-- Group related assets logically.
-- Avoid unnecessary directory nesting.
-- Avoid creating multiple files that serve the same purpose.
-
-### 3.5 Important Restrictions
-
-- Do not rename files just for aesthetic consistency.
-- Check and update every import, reference, route, and asset path after renaming.
-- Preserve existing functionality.
-- Do not create redundant CSS files.
-- Do not merge separate page stylesheets into a single global stylesheet.
-- Do not introduce a new naming convention halfway through the project.
-
-**Expected outcome:** Every filename should be immediately understandable, accurately describe its contents, and follow a consistent project-wide naming convention.
----
-
-## 4. Image & Asset Optimization
-
-Audit every image in the entire project.
-
-### 4.1 WebP Conversion
-
-- Identify all PNG, JPG, and JPEG images.
-- Check which images have already been converted to WebP.
-- Convert all eligible raster images to WebP.
-- Preserve image dimensions, aspect ratios, transparency, and visual quality.
-- Use appropriate compression settings.
-- Verify the converted files visually.
-
-### 4.2 Original File Management
-
-After successful conversion and verification:
-
-- Remove redundant original PNG/JPG/JPEG files from the production asset directory.
-- Retain SVG files as SVG.
-- Do not convert logos or vector assets unnecessarily.
-- Preserve original files in a separate backup directory outside the production asset directory if needed.
-- Never delete an original until its replacement has been verified and all references have been updated.
-
-### 4.3 Asset Naming
-
-Use descriptive filenames based on the actual content.
-
-Examples:
-
-```text
-profile-photo.webp
-project-zyra-preview.webp
-project-sharensplit-preview.webp
-portfolio-hero-background.webp
-about-section-illustration.webp
+```bash
+npm run dev
 ```
 
-Avoid:
+The portfolio must not require the CMS server to run.
 
-```text
-IMG_2024.webp
-image-final.webp
-pic1.webp
-new-image-2.webp
-```
+The CMS should only operate when explicitly started.
 
-### 4.4 Asset References
+The production build must not start the CMS backend or depend on its APIs.
 
-- Update every reference to converted images.
-- Verify all imports and asset paths.
-- Remove broken or unused references.
-- Ensure images load correctly in development and production.
-- Use lazy loading for appropriate below-the-fold images.
-- Preserve existing image positioning, object-fit, and display behavior.
+If a separate package is necessary, create clear root-level scripts to launch it conveniently.
+
+Document all commands.
 
 ---
 
-## 5. JavaScript / React Code Quality
+# 11. CMS UI/UX Requirements
 
-Audit the application logic without changing functionality.
+The CMS interface should feel like a professional content management product.
 
-Requirements:
+Design direction:
 
-- Remove unused imports and variables.
-- Remove duplicate functions.
-- Eliminate dead code.
-- Simplify unnecessarily complex expressions.
-- Extract reusable logic where appropriate.
-- Avoid unnecessary component re-renders.
-- Use appropriate React hooks.
-- Avoid unnecessary state.
-- Maintain proper component responsibilities.
-- Keep components modular and readable.
-- Preserve existing event handlers and interactions.
-- Ensure all routes continue working.
-- Preserve existing API integrations and data flow.
+- Minimal.
+- Clean.
+- Premium.
+- Functional.
+- Light-themed by default.
+- Consistent spacing.
+- Clear typography.
+- Subtle borders and shadows.
+- Proper empty states.
+- Good form hierarchy.
+- Responsive dashboard.
 
-Do not perform unnecessary rewrites or introduce new dependencies simply to refactor existing functionality.
+Avoid unnecessary animations and excessive visual effects.
 
----
+Use the existing project's design conventions where appropriate, but keep the CMS visually independent from the portfolio frontend.
 
-## 6. Code Formatting & Standards
+Do not introduce Tailwind CSS.
 
-Apply consistent formatting throughout the project.
+Use plain CSS with organized, component-specific stylesheets and appropriately prefixed class names to avoid conflicts with the portfolio.
 
-Standards:
-- Consistent indentation.
-- Consistent quotation style.
-- Meaningful variable and function names.
-- Descriptive component names.
-- Logical code grouping.
-- Clean import ordering.
-- Proper spacing between logical code sections.
-- Consistent file naming.
-- No unexplained abbreviations.
-- No unnecessary comments.
-- Remove outdated comments.
-
-Add comments only where they explain non-obvious logic or architectural decisions.
+The CMS should be comfortable to use on a desktop screen.
 
 ---
 
-## 7. Performance Optimization
+# 12. Important Functional Requirements
 
-Identify opportunities to improve performance without compromising visual output.
+The following scenarios must work correctly:
 
-Check:
-- Image sizes and formats.
-- Unnecessary JavaScript execution.
-- Duplicate dependencies.
-- Unnecessary component rendering.
-- Unused packages.
-- Bundle size.
-- CSS duplication.
-- Lazy loading opportunities.
-- Asset loading strategy.
-- Font loading and font-display behavior.
+1. I create a project through the CMS.
+2. The project is saved to the local JSON file.
+3. I upload a thumbnail.
+4. The image is converted to WebP.
+5. The image appears in the project's asset folder.
+6. The generated JSON contains its correct relative path.
+7. The portfolio displays the new project.
+8. I edit the project.
+9. The existing entry is updated rather than duplicated.
+10. I delete the project.
+11. The entry disappears from the JSON.
+12. Its assets are handled safely.
+13. I restart the CMS.
+14. All previously saved content remains available.
+15. I build the portfolio for production.
+16. The production build succeeds without the CMS backend running.
 
-Do not introduce aggressive optimization techniques that change animations, loading sequences, or visual behavior.
+Also test:
 
----
-
-## 8. Dependency & Configuration Audit
-
-Inspect:
-- package.json
-- Lock files.
-- Build configuration.
-- Vite/Webpack configuration, if applicable.
-- Routing configuration.
-- Environment variables.
-- Asset paths.
-
-Remove dependencies only when confirmed unused.
-
-Do not update major package versions or change build tooling as part of this task unless strictly necessary and explicitly justified.
-
-Never expose or modify secret environment variables unnecessarily.
-
----
-
-## 9. Validation & Testing
-
-After completing the refactoring:
-
-1. Run the existing build command.
-2. Resolve all build errors.
-3. Check for missing imports.
-4. Check for broken asset references.
-5. Check browser console errors.
-6. Verify every route.
-7. Verify desktop responsiveness.
-8. Verify tablet responsiveness.
-9. Verify mobile responsiveness.
-10. Verify all interactions and animations.
-11. Verify all converted WebP images.
-12. Check that no functionality has been lost.
-
-Compare the refactored website against the original implementation.
-
-The refactored version must retain the same visual appearance.
-
-If a refactoring introduces a visual regression, fix it before considering the task complete.
+- Empty content files.
+- Invalid form submissions.
+- Invalid images.
+- Duplicate slugs.
+- Duplicate filenames.
+- Missing images.
+- Large images.
+- Interrupted writes.
+- Malformed existing JSON.
+- Content with special characters.
+- Rich-text content.
+- Reordering entries.
+- Switching between local and Sanity content sources.
 
 ---
 
-## 10. Final Documentation
+# 13. Implementation Phases
 
-Create or update a README.md containing:
+Follow these phases in order.
 
-- Project overview.
-- Technology stack.
-- Installation instructions.
-- Development commands.
-- Production build commands.
-- Project directory structure.
-- CSS architecture explanation.
-- Design token usage.
-- Asset naming conventions.
-- Image optimization details.
+### Phase 1 — Repository audit
 
-Also create a `REFACTORING_REPORT.md` containing:
+Inspect the complete repository.
 
-1. Original codebase issues identified.
-2. Changes made.
-3. Files created.
-4. Files renamed.
-5. Files moved.
-6. Files removed.
-7. CSS variables centralized.
-8. Duplicate code removed.
-9. Images converted to WebP.
-10. Original image files removed or backed up.
-11. Performance improvements.
-12. Build and validation results.
-13. Known remaining issues.
+Identify the existing Sanity schemas, content integrations, framework, data consumers and image handling.
+
+Create a migration plan.
+
+Do not modify the portfolio's appearance.
+
+### Phase 2 — Sanity isolation
+
+Disable active Sanity integration without deleting the original implementation.
+
+Preserve the fallback.
+
+Verify that the project can still compile using an appropriate temporary local data source.
+
+### Phase 3 — Schema migration
+
+Translate all existing Sanity schemas into a centralized local schema configuration.
+
+Preserve field definitions and validation rules.
+
+### Phase 4 — CMS infrastructure
+
+Build the local backend, filesystem services, JSON storage and Sharp-based image processor.
+
+### Phase 5 — CMS dashboard
+
+Build the administration interface and dynamically generated content forms.
+
+### Phase 6 — Portfolio integration
+
+Replace active Sanity data consumption with generated local content.
+
+Preserve existing visual behaviour.
+
+### Phase 7 — Testing
+
+Test all CRUD operations, image processing, asset paths, persistence, production builds and fallback switching.
+
+### Phase 8 — Documentation
+
+Create a README explaining:
+
+- How to start the CMS.
+- How to start the portfolio.
+- How to create content.
+- Where data is stored.
+- Where images are stored.
+- How WebP conversion works.
+- How to switch content sources.
+- How to restore Sanity.
+- How backups work.
+- How to troubleshoot common issues.
 
 ---
 
-## 11. Execution Strategy
+# 14. Strict Development Rules
 
-Work in the following order:
+These rules are mandatory.
 
-PHASE 1 — Audit
-- Inspect the entire codebase.
-- Understand the current architecture.
-- Identify dependencies and file relationships.
-- Document the existing design and functionality.
-- Identify all cleanup opportunities.
+1. Do not redesign the existing portfolio.
+2. Do not change existing CSS unnecessarily.
+3. Do not change the portfolio's color palette.
+4. Do not change existing typography.
+5. Do not remove existing animations.
+6. Do not break existing routes.
+7. Do not unnecessarily upgrade dependencies.
+8. Do not remove Sanity's original implementation.
+9. Do not introduce external cloud dependencies.
+10. Do not store images in Base64.
+11. Do not store portfolio content in browser localStorage as the primary storage.
+12. Do not make the production website dependent on the local CMS server.
+13. Do not duplicate schema definitions.
+14. Do not hardcode content directly into UI components.
+15. Do not create unnecessary abstractions or overengineer the implementation.
+16. Do not overwrite existing files without inspecting them first.
+17. Do not claim a feature is complete without testing it.
 
-PHASE 2 — Architecture
-- Establish the directory structure.
-- Centralize CSS variables.
-- Define naming conventions.
-- Separate global, component, and page styles.
+Use modular, maintainable code.
 
-PHASE 3 — Refactoring
-- Refactor CSS.
-- Refactor JavaScript/React.
-- Remove redundant code.
-- Standardize filenames.
-- Organize imports and assets.
+Keep CSS organized and avoid redundant styles.
 
-PHASE 4 — Asset Optimization
-- Convert eligible images to WebP.
-- Update all references.
-- Verify conversions.
-- Remove redundant originals after verification.
+Keep all configurable values centralized.
 
-PHASE 5 — Validation
-- Run builds.
-- Check functionality.
-- Check responsiveness.
-- Compare visual output.
-- Fix regressions.
+---
 
-PHASE 6 — Documentation
-- Update README.md.
-- Generate REFACTORING_REPORT.md.
-- Document unresolved issues.
+# 15. Final Acceptance Criteria
 
-### Final Instructions
+The project is considered complete only when:
 
-- Do not redesign the portfolio.
-- Do not make subjective UI improvements.
-- Do not replace existing visual implementations.
-- Do not sacrifice existing functionality for cleaner code.
-- Do not perform blind bulk replacements.
-- Do not delete files without checking references.
-- Do not introduce unnecessary dependencies.
-- Do not change the existing technology stack.
+- [ ] All existing Sanity schemas have been identified and migrated.
+- [ ] Sanity is disabled but recoverable.
+- [ ] Local CMS is isolated in its own folder.
+- [ ] CMS dashboard works locally.
+- [ ] All content types have working CRUD operations.
+- [ ] Forms are generated from centralized schemas.
+- [ ] Content is persisted in actual JSON files.
+- [ ] Uploaded images are converted into WebP.
+- [ ] Optimized images are stored inside the project.
+- [ ] Existing portfolio components consume local data.
+- [ ] Existing website design is preserved.
+- [ ] Portfolio works without the CMS running.
+- [ ] Production build succeeds.
+- [ ] Sanity fallback is documented and recoverable.
+- [ ] Backups and file safety mechanisms work.
+- [ ] README documentation is complete.
 
-Prioritize correctness, maintainability, consistency, and visual fidelity.
+## Final instruction
 
-**Success Criteria:** The portfolio should look and function exactly as before, but its underlying codebase should be significantly cleaner, better organized, easier to maintain, and ready for future development.
+Work directly within my existing repository.
+
+Start by auditing the project and presenting a concise report of the existing architecture, Sanity schemas, integration points and proposed migration mapping.
+
+Then proceed with implementation phase by phase.
+
+Do not stop after producing a plan. Complete the implementation, test it and fix any issues discovered.
+
+If you encounter a situation where modifying an existing component could affect its design or functionality, inspect its dependencies before making changes.
+
+**My priority is a reliable, completely local CMS that generates real project files and optimized image assets, while keeping my existing portfolio visually and functionally identical.**
