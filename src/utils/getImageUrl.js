@@ -5,6 +5,12 @@ export const getImageUrl = (imageSource) => {
 
   if (typeof imageSource === 'object') {
     const resolved = imageSource.image || imageSource;
+    if (typeof resolved === 'string') {
+      return getImageUrl(resolved);
+    }
+    if (resolved.src || resolved.url) {
+      return getImageUrl(resolved.src || resolved.url);
+    }
     if (resolved.asset?.url) {
       return resolved.asset.url;
     }

@@ -122,7 +122,7 @@
           "markDefs": []
         }
       ],
-      "targetUsers": "- Individual consumers purchasing fresh meat and seafood for household use.\n- Families looking for a convenient and reliable meat ordering experience.\n- Customers who prefer browsing and ordering products through mobile applications.\n- Digitally enabled customers seeking a simplified online shopping experience.",
+      "targetUsers": "Individual consumers purchasing fresh meat and seafood for household use. Families looking for a convenient and reliable meat ordering experience. Customers who prefer browsing and ordering products through mobile applications. Digitally enabled customers seeking a simplified online shopping experience.",
       "projectScope": [
         {
           "_type": "block",
@@ -1313,7 +1313,7 @@
     "projectDuration": "6 Months",
     "coverImage": {
       "image": {
-        "src": "/cms-media/meatupcover-1797087500309.webp",
+        "src": "/cms-media/meatupcover-1797088069979.webp",
         "hotspot": {
           "x": 0.5,
           "y": 0.5

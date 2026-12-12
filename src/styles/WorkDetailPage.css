@@ -191,7 +191,7 @@
   height: auto;
   border-radius: 4px;
   object-fit: cover;
-  filter: sepia(0.2) grayscale(0.8) contrast(1.1) brightness(0.8);
+  filter: none;
 }
 
 .wd-details-section {
@@ -314,7 +314,7 @@
   height: 100%;
   object-fit: cover;
   border-radius: 4px;
-  filter: sepia(0.2) grayscale(0.2) contrast(1.1) brightness(0.9);
+  filter: none;
   transition: filter 0.3s ease;
 }
 
