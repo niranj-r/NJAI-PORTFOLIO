@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from "framer-motion";
-import { client } from '../lib/sanity';
-import { ALL_BLOGS_QUERY } from '../lib/queries';
 import mockBlogs from '../data/blogs.json';
 import { getImageUrl } from '../utils/getImageUrl';
 import "../styles/BlogPage.css";
@@ -11,18 +9,8 @@ const BlogPage = ({ onBlogClick }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchBlogs = async () => {
-      try {
-        const data = await client.fetch(ALL_BLOGS_QUERY);
-        setBlogPosts(Array.isArray(data) && data.length > 0 ? data : mockBlogs);
-      } catch (error) {
-        console.error("Error fetching blogs from Sanity, falling back to local data:", error);
-        setBlogPosts(mockBlogs);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchBlogs();
+    setBlogPosts(mockBlogs);
+    setLoading(false);
   }, []);
 
   return (

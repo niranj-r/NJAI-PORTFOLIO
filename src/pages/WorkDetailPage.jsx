@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowDown, FiArrowLeft } from 'react-icons/fi';
-import { client } from '../lib/sanity';
-import { WORK_DETAIL_QUERY } from '../lib/queries';
 import mockWorks from '../data/works.json';
 import { getImageUrl } from '../utils/getImageUrl';
 import {
@@ -33,41 +31,20 @@ const WorkDetailPage = ({ onBack, onNotFound, projectTitle }) => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const fetchProject = async () => {
-      try {
-        const data = await client.fetch(WORK_DETAIL_QUERY, { identifier: projectTitle });
-        if (data) {
-          setProject(data);
-        } else {
-          const fallback = mockWorks.find(
-            (w) => w.slug === projectTitle || w._id === projectTitle || w.title === projectTitle
-          );
-          if (!fallback && onNotFoundRef.current) {
-            onNotFoundRef.current();
-            return;
-          }
-          setProject(fallback || null);
-        }
-      } catch (error) {
-        console.error("Error fetching project from Sanity, falling back to local data:", error);
-        const fallback = mockWorks.find(
-          (w) => w.slug === projectTitle || w._id === projectTitle || w.title === projectTitle
-        );
-        if (!fallback && onNotFoundRef.current) {
-          onNotFoundRef.current();
-          return;
-        }
-        setProject(fallback || null);
-      } finally {
-        setLoading(false);
-      }
-    };
-    if (projectTitle) {
-      fetchProject();
-    } else {
+    if (!projectTitle) {
       setLoading(false);
       onNotFoundRef.current?.();
+      return;
     }
+    const found = mockWorks.find(
+      (w) => w.slug === projectTitle || w._id === projectTitle || w.title === projectTitle
+    );
+    if (!found && onNotFoundRef.current) {
+      onNotFoundRef.current();
+      return;
+    }
+    setProject(found || null);
+    setLoading(false);
   }, [projectTitle]);
 
   useEffect(() => {

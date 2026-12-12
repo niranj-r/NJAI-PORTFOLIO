@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowUpRight } from 'react-icons/fi';
-import { client } from '../lib/sanity';
-import { SELECTED_WORKS_QUERY } from '../lib/queries';
 import mockWorks from '../data/works.json';
 import { getImageUrl } from '../utils/getImageUrl';
 import {
@@ -18,18 +16,8 @@ const SelectedWork = ({ onNavClick, onProjectClick }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        const data = await client.fetch(SELECTED_WORKS_QUERY);
-        setProjects(Array.isArray(data) && data.length > 0 ? data : mockWorks.slice(0, 4));
-      } catch (error) {
-        console.error("Error fetching works from Sanity, falling back to local data:", error);
-        setProjects(mockWorks.slice(0, 4));
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchProjects();
+    setProjects(mockWorks.slice(0, 4));
+    setLoading(false);
   }, []);
 
   return (

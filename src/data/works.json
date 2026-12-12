@@ -1275,6 +1275,52 @@
           "alt": "orderDetails"
         }
       ]
-    }
+    },
+    "slug": "meatup",
+    "clientName": "MeatUp",
+    "completionDate": "2026-07-31",
+    "servicesProvided": [
+      "UI Design",
+      "App Development",
+      "Web Development"
+    ],
+    "teamMembers": [
+      {
+        "_key": "item_1797086724414_zyld",
+        "name": "Niranj R",
+        "role": "UI Design and Frontend Development",
+        "photo": {
+          "src": "/cms-media/frame30-1797086767369.webp",
+          "hotspot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        }
+      },
+      {
+        "_key": "item_1797086769413_jfda",
+        "name": "Sradhya Renish",
+        "role": "Frontend and Backend Developer",
+        "photo": {
+          "src": "/cms-media/sr-photo-1797086789759.webp",
+          "hotspot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        }
+      }
+    ],
+    "projectDuration": "6 Months",
+    "coverImage": {
+      "image": {
+        "src": "/cms-media/meatupcover-1797087500309.webp",
+        "hotspot": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "alt": "meatupcover"
+    },
+    "industry": "Food and Beverages"
   }
 ]
