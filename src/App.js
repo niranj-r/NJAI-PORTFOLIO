@@ -26,7 +26,6 @@ const BlogDetailPage = lazy(() => import("./pages/BlogDetailPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 const SpecialMentions = lazy(() => import("./pages/SpecialMentions"));
 const RolesPage = lazy(() => import("./pages/RolesPage"));
-const AdminPage = lazy(() => import("./pages/AdminPage"));
 
 const parseRoute = (pathname) => {
   const clean = (pathname || '/').replace(/\/+$/, '') || '/';
@@ -48,7 +47,6 @@ const parseRoute = (pathname) => {
   }
   if (clean === '/special-mentions') return { view: 'specialMentions' };
   if (clean === '/roles' || clean === '/journey') return { view: 'roles' };
-  if (clean === '/admin' || clean === '/cms') return { view: 'admin' };
   return { view: '404' };
 };
 
@@ -74,8 +72,6 @@ const getPathForView = (view, slug = '') => {
       return '/special-mentions';
     case 'roles':
       return '/roles';
-    case 'admin':
-      return '/admin';
     case '404':
       return '/404';
     default:
@@ -367,14 +363,6 @@ function App() {
           </div>
         )}
       </>
-    );
-  }
-
-  if (currentView === 'admin') {
-    return (
-      <Suspense fallback={null}>
-        <AdminPage onBack={() => navigateTo('home')} />
-      </Suspense>
     );
   }
 
