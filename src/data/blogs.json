@@ -20,47 +20,5 @@
         "email": "mailto:sradhyarenish9@gmail.com"
       }
     }
-  },
-  {
-    "_id": "blog-2",
-    "title": "The Future of Frontend Development",
-    "subheading": "How React, server components, and edge computing are changing the way we build the web.",
-    "category": "Technology",
-    "date": "2026-07-20",
-    "readingTime": "5 MIN",
-    "image": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&q=80&w=1000",
-    "content": "Frontend development is evolving rapidly. With the rise of AI tools, modern frameworks, and better user experience practices, building scalable applications has never been more exciting. In this post, we explore how React and its ecosystem continue to dominate and push the boundaries of performance and developer experience.",
-    "conclusion": "The tools we use are just the beginning; what truly matters is the experience we craft for the user.",
-    "author": {
-      "name": "ALEX CHEN",
-      "role": "LEAD DEVELOPER",
-      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80",
-      "socials": {
-        "linkedin": "https://www.linkedin.com/",
-        "github": "https://github.com/",
-        "email": "mailto:alex@example.com"
-      }
-    }
-  },
-  {
-    "_id": "blog-3",
-    "title": "Design Systems in 2026",
-    "subheading": "Why every growing team needs a single source of truth.",
-    "category": "Design",
-    "date": "2026-06-15",
-    "readingTime": "4 MIN",
-    "image": "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=1000",
-    "content": "A design system bridges the gap between design and development. By defining tokens, components, and patterns, organizations can maintain consistency across various platforms and scale their design efforts effortlessly. We dive into the essentials of creating and maintaining a modern design system.",
-    "conclusion": "Start small, document everything, and ensure both designers and developers speak the same language.",
-    "author": {
-      "name": "SARAH JENNINGS",
-      "role": "PRODUCT DESIGNER",
-      "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80",
-      "socials": {
-        "instagram": "https://instagram.com/",
-        "linkedin": "https://www.linkedin.com/",
-        "email": "mailto:sarah@example.com"
-      }
-    }
   }
 ]
