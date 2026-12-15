@@ -12,13 +12,21 @@
     "author": {
       "name": "Sradhya Renish",
       "role": "COO, UrFlow",
-      "image": "sr-photo.webp",
+      "image": {
+        "src": "sr-photo.webp",
+        "hotspot": {
+          "x": 0.47,
+          "y": 0.49
+        }
+      },
       "socials": {
         "instagram": "https://www.instagram.com/__.sradhya18.__/",
         "linkedin": "https://www.linkedin.com/in/sradhya-renish/",
         "github": "https://github.com/sradhya9/",
-        "email": "mailto:sradhyarenish9@gmail.com"
+        "email": "mailto:sradhyarenish9@gmail.com",
+        "whatsapp": "wa.me/+919207755908"
       }
-    }
+    },
+    "slug": "ai-in-web-development-smarter-ways-to-build-the-web"
   }
 ]
